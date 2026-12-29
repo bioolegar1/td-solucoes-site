@@ -1,0 +1,19 @@
+# TD Soluções Logísticas
+# Buscadores (Google, Bing e outros) podem indexar o site.
+# Robôs que coletam conteúdo para treinar ou alimentar IA ficam bloqueados (decisão de 29/12/2026).
+# Este arquivo só vale para os robôs que o respeitam.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: PerplexityBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+Disallow: /

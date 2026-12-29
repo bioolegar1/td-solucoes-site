@@ -1,3 +1,5 @@
+import { SITE_URL } from './site.gerado';
+
 /**
  * Marca de dado que a TD ainda não forneceu. A tarefa 10.0 procura este texto no build e falha se
  * algum continuar assim, a menos que o usuário autorize publicar sem o dado.
@@ -11,7 +13,8 @@ export const EMPRESA = {
   // `original/index.html:18` (`og:description`).
   descricao:
     'Gestão logística e operacional para transportadoras e frotas: da coleta à comprovação, com processos padronizados e custo sob controle.',
-  site: 'https://tdsolucoeslogisticas.com.br',
+  // Gerado no build (`scripts/endereco-site.mjs`): `SITE_URL`, o domínio de produção da Vercel ou o da TD.
+  site: SITE_URL,
   // `original/index.html:935` (`_p=['55','67','99203','9037']`).
   whatsapp: '5567992039037',
   whatsappExibicao: '(67) 99203-9037',

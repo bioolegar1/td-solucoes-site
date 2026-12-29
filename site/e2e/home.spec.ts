@@ -504,12 +504,13 @@ test.describe('cards de "Nossas soluções"', () => {
   });
 });
 
-// Pedido do usuário: seções menos coladas (32 px no celular, 64 px no tablet, 80 px no desktop) e
+// Pedido do usuário: seções menos coladas (32 px no celular; 64 + 50 px no tablet; 80 + 50 px no
+// desktop) e
 // 50 px a mais entre o texto do topo e a faixa amarela.
 for (const [largura, minimo] of [
   [390, 32],
-  [768, 64],
-  [1280, 80],
+  [768, 114],
+  [1280, 130],
 ] as const) {
   test(`a ${largura} px, cada seção tem pelo menos ${minimo} px de respiro em cima e embaixo`, async ({
     page,

@@ -53,3 +53,4 @@ Thumbs.db
 # WhatsApp da equipe: números só em variável de ambiente ou no .env.local (scripts/gerar-contatos.mjs)
 .env.local
 /src/app/conteudo/contatos-equipe.gerado.ts
+/src/app/conteudo/site.gerado.ts

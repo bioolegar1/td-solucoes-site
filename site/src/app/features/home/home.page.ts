@@ -45,18 +45,19 @@ import { SimuladorComponent } from './simulador/simulador.component';
       scroll-margin-top: var(--espaco-8);
     }
     /* Respiro entre as seções (pedido do usuário, 29/12/2026): 32 px no celular, 64 px no tablet e
-       80 px no desktop. No celular a página ainda cabe na meta O1. */
+       80 px no desktop, e mais 50 px em cima e embaixo no tablet e no desktop (segundo pedido). No celular
+       fica em 32 px, para a página caber na meta O1. */
     .secao-home {
       padding-block: var(--espaco-6);
     }
     @media (min-width: 768px) {
       .secao-home {
-        padding-block: var(--espaco-8);
+        padding-block: calc(var(--espaco-8) + 50px);
       }
     }
     @media (min-width: 1024px) {
       .secao-home {
-        padding-block: 5rem;
+        padding-block: calc(5rem + 50px);
       }
     }
     /* "Nossas soluções" com a foto do galpão ao fundo (pedido do usuário), sob o fundo do tema. */

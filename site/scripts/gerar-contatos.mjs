@@ -5,6 +5,7 @@
 // Variáveis: WHATSAPP_THIAGO e WHATSAPP_DANIELA, só dígitos com país e DDD (ex.: 5567999999999).
 // Atenção: o número ainda aparece no HTML publicado, no link `wa.me/<número>` que abre a conversa.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { enderecoDoSite } from './endereco-site.mjs';
 
 const PESSOAS = { thiago: 'WHATSAPP_THIAGO', daniela: 'WHATSAPP_DANIELA' };
 const DESTINO = 'src/app/conteudo/contatos-equipe.gerado.ts';
@@ -39,3 +40,10 @@ writeFileSync(
     `export const CONTATOS_EQUIPE: Readonly<Record<string, string>> = ${JSON.stringify(contatos)};\n`,
 );
 console.log(`gerar-contatos: ${Object.keys(contatos).length} número(s) de WhatsApp da equipe`);
+
+// Também gera o endereço base do site publicado (`scripts/endereco-site.mjs`), lido das mesmas fontes.
+writeFileSync(
+  'src/app/conteudo/site.gerado.ts',
+  '// Arquivo gerado por `scripts/gerar-contatos.mjs`. Não edite e não versione.\n' +
+    `export const SITE_URL = ${JSON.stringify(enderecoDoSite({ ...local, ...process.env }))};\n`,
+);

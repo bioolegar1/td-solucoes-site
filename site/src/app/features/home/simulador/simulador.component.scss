@@ -353,3 +353,60 @@
     letter-spacing: 0.02em;
   }
 }
+
+// Celular (pedido do usuário): controles e resultado cabem juntos numa tela de 844 px, para ver o
+// valor mudar enquanto arrasta. A área de toque das faixas continua com 44 px; só o respiro encolhe.
+@media (max-width: 767px) {
+  .simulador {
+    gap: var(--espaco-2);
+  }
+
+  .simulador__entrada,
+  .simulador__resultado {
+    padding: var(--espaco-3);
+  }
+
+  .simulador__entrada h3 {
+    font-size: var(--texto-medio);
+  }
+
+  .campo {
+    margin-top: 0;
+  }
+
+  .campo__faixa {
+    margin-block: -6px;
+  }
+
+  .simulador__org {
+    margin-top: var(--espaco-1);
+  }
+
+  .economia {
+    padding: var(--espaco-2) var(--espaco-3);
+  }
+
+  .simulador__numeros {
+    margin: var(--espaco-2) 0;
+  }
+
+  .simulador__numeros dt {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .nivel {
+    margin-bottom: var(--espaco-2);
+  }
+
+  .simulador__cta {
+    padding-block: var(--espaco-2);
+    font-size: var(--texto-pequeno);
+    letter-spacing: 0.02em;
+  }
+
+  .simulador__nota {
+    margin-top: var(--espaco-2);
+    line-height: 1.4;
+  }
+}

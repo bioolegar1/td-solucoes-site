@@ -120,3 +120,16 @@ test('o resultado mostra o nível de organização com as duas barras, hoje e co
   await expect(page.locator('#simulador .nivel')).toContainText('Hoje');
   await expect(page.locator('#simulador .nivel')).toContainText('Com a TD');
 });
+
+// Pedido do usuário: no celular, controles e resultado cabem juntos numa tela, para ver o valor mudar
+// enquanto arrasta, sem rolar.
+test('a 390×844, os controles e o resultado do simulador cabem juntos numa tela', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const entrada = (await page.locator('.simulador__entrada').boundingBox())!;
+  const resultado = (await page.locator('.simulador__resultado').boundingBox())!;
+  expect(resultado.y + resultado.height - entrada.y).toBeLessThanOrEqual(844);
+});

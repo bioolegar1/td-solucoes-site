@@ -33,7 +33,8 @@ import { SimuladorComponent } from './simulador/simulador.component';
     <div class="faixa-secao"><app-faixa /></div>
     <section id="desafio" class="secao-home"><app-problema-solucao /></section>
     <!-- Faixa de números do site antigo, corrigida e de volta a pedido do usuário (29/12/2026). -->
-    <div class="numeros-secao"><app-numeros /></div>
+    <!-- "Diferenciais" do menu leva aqui, com o id do site antigo ("#valor"). -->
+    <section id="valor" class="numeros-secao" aria-label="Diferenciais"><app-numeros /></section>
     <section id="solucoes" class="secao-home secao-home--foto"><app-servicos-resumo /></section>
     <section id="simulador" class="secao-home"><app-simulador /></section>
     <section id="equipe" class="secao-home"><app-prova /></section>

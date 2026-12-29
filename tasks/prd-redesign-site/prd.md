@@ -73,6 +73,10 @@ Junta o que hoje está repetido em Desafio, Diferenciais/Benefícios e Modalidad
 
 - **RF2.1** No celular há **um** acesso fixo ao contato, o botão do WhatsApp. O botão-ícone do cabeçalho e a barra
   inferior de 5 itens deixam de existir.
+  **Decisão do usuário (29/12/2026), cabeçalho:** a partir de 768 px o cabeçalho segue o site antigo, com o
+  botão "Fale com a gente" e, a partir de 1200 px, o menu das 6 seções (com "Contato"). Fica preso no topo,
+  transparente sobre o topo da página inicial e opaco com sombra ao rolar, com uma carreta que anda conforme a
+  rolagem. No celular continua sem menu e sem contato no cabeçalho.
   **Decisão do usuário (29/12/2026):** para cumprir o RF2.2, o botão fixo aparece só depois de rolar meia tela ou no
   fim da página, e não aparece sem JavaScript. Nesses casos o contato é o botão do topo ou da página e o link do
   rodapé, ambos com o endereço completo no HTML.

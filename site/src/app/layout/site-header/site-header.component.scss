@@ -12,24 +12,70 @@
     padding: var(--espaco-3) var(--margem-lateral);
   }
 
-  &__nav {
+  &__nav,
+  &__cta,
+  &__estrada {
     display: none;
   }
 
+  &__acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+  }
+
+  // Links como os do site antigo (`original/index.html:79-81`), com o sublinhado dourado que cresce.
   &__link {
+    position: relative;
     display: inline-flex;
     align-items: center;
     min-height: var(--alvo-minimo);
-    padding: 0 var(--espaco-3);
+    padding: 0 var(--espaco-2);
     font-size: var(--texto-pequeno);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     text-decoration: none;
     color: var(--cor-texto-suave);
+    transition: color var(--duracao-rapida) var(--curva-padrao);
 
-    &:hover {
+    &::after {
+      content: '';
+      position: absolute;
+      right: var(--espaco-2);
+      bottom: var(--espaco-2);
+      left: var(--espaco-2);
+      height: 2px;
+      background: var(--cor-destaque);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duracao-media) var(--curva-padrao);
+    }
+
+    &:hover,
+    &:focus-visible {
       color: var(--cor-texto);
+
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+  }
+
+  &__cta {
+    gap: var(--espaco-2);
+    padding-inline: var(--espaco-4);
+    font-size: var(--texto-pequeno);
+    white-space: nowrap;
+
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linejoin: round;
     }
   }
 }
@@ -54,6 +100,7 @@
     font-weight: 900;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--cor-texto);
   }
 
@@ -66,15 +113,128 @@
   }
 }
 
+// Carreta (`viewBox` 48 × 20): baú e cabine no dourado, chassi e rodas na cor do texto.
+.carreta__bau,
+.carreta__cabine {
+  fill: var(--cor-destaque);
+}
+
+.carreta__janela {
+  fill: var(--cor-fundo);
+}
+
+.carreta__chassi,
+.roda circle {
+  fill: var(--cor-texto);
+}
+
+// Os raios mostram o giro da roda.
+.roda path {
+  stroke: var(--cor-destaque);
+  stroke-width: 0.9;
+}
+
+.roda {
+  // 2890°, e não 2880° (8 voltas exatas): no fim da página a roda não volta à posição inicial.
+  transform: rotate(calc(var(--progresso, 0) * 2890deg));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roda {
+    transform: none;
+  }
+}
+
 @media (min-width: 768px) {
+  // Preso no topo, com altura fixa: o topo da página inicial reserva esse espaço.
   :host {
     position: sticky;
     top: 0;
     z-index: 10;
   }
 
+  // Na página inicial o cabeçalho fica sobre o topo, que começa atrás dele.
+  :host(.cabecalho--inicial) {
+    margin-bottom: calc(-1 * var(--altura-cabecalho));
+  }
+
+  .cabecalho {
+    position: relative;
+    height: var(--altura-cabecalho);
+    background-color: var(--cor-cabecalho);
+    backdrop-filter: blur(12px);
+    transition:
+      background-color 300ms var(--curva-padrao),
+      border-color 300ms var(--curva-padrao),
+      box-shadow 300ms var(--curva-padrao);
+
+    &__conteudo {
+      height: 100%;
+      padding-block: 0;
+    }
+
+    &__cta {
+      display: inline-flex;
+    }
+
+    // A estrada fica na borda de baixo do cabeçalho e só aparece depois que a página desce.
+    &__estrada {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      display: block;
+      opacity: 0;
+      transition: opacity 300ms var(--curva-padrao);
+    }
+
+    &__trilha {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--cor-destaque);
+      transform: scaleX(var(--progresso, 0));
+      transform-origin: left;
+    }
+
+    &__carreta {
+      position: absolute;
+      bottom: 1px;
+      left: calc(var(--progresso, 0) * (100% - 2.75rem));
+      width: 2.75rem;
+      height: auto;
+    }
+  }
+
+  .marca app-logo {
+    width: 3.125rem;
+    height: 3.125rem;
+  }
+
+  // No topo da página inicial: transparente, sem borda nem sombra.
+  :host(.cabecalho--inicial:not(.cabecalho--rolado)) .cabecalho {
+    background-color: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+  }
+
+  :host(.cabecalho--rolado) .cabecalho {
+    box-shadow: var(--sombra-cabecalho);
+  }
+
+  :host(.cabecalho--rolado) .cabecalho__estrada {
+    opacity: 1;
+  }
+}
+
+// O menu completo só cabe ao lado da marca e do botão a partir de 1200 px.
+@media (min-width: 1200px) {
   .cabecalho__nav {
     display: flex;
-    gap: var(--espaco-2);
+    gap: var(--espaco-1);
   }
 }

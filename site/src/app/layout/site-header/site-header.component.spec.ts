@@ -22,11 +22,23 @@ describe('SiteHeaderComponent', () => {
     );
   });
 
-  it('não tem nenhum link de contato: o único acesso fixo é o botão do WhatsApp (RF2.1)', () => {
+  it('não tem WhatsApp, e-mail nem telefone: o único acesso fixo é o botão do WhatsApp (RF2.1)', () => {
     const el = montar();
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href') ?? '');
 
-    expect(hrefs.some((h) => /wa\.me|whatsapp|^mailto:|^tel:|#contato/i.test(h))).toBe(false);
+    expect(hrefs.some((h) => /wa\.me|whatsapp|^mailto:|^tel:/i.test(h))).toBe(false);
+  });
+
+  // Decisão do usuário (29/12/2026): no desktop o menu tem "Contato" e o botão "Fale com a gente",
+  // como no site antigo. No celular os dois ficam escondidos (medido em e2e/cabecalho.spec.ts).
+  it('os links para o contato ficam só no menu e no botão do desktop', () => {
+    const el = montar();
+    const contato = Array.from(el.querySelectorAll('a')).filter((a) =>
+      /#contato$/.test(a.getAttribute('href') ?? ''),
+    );
+
+    expect(contato).toHaveLength(2);
+    expect(contato.every((a) => a.closest('.cabecalho__nav, .cabecalho__cta'))).toBe(true);
   });
 
   it('tem o botão de tema', () => {

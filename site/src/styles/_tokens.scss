@@ -16,6 +16,9 @@
   --raio-grande: 16px;
 
   --largura-conteudo: 1200px;
+  // Cabeçalho preso a partir do tablet: logo de 50 px mais o respiro (`original/index.html:75`), e
+  // 10 px a mais para a carreta passar abaixo dos textos (pedido do usuário).
+  --altura-cabecalho: calc(4.75rem + 10px);
   --margem-lateral: 1rem;
 
   // Famílias de `original/index.html:29` (Google Fonts, decisão do usuário).

@@ -16,6 +16,31 @@
       }
     </nav>
 
-    <app-theme-toggle />
+    <div class="cabecalho__acoes">
+      <app-theme-toggle />
+      <a class="botao botao--principal cabecalho__cta" routerLink="/" fragment="contato">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Fale com a gente
+      </a>
+    </div>
+  </div>
+
+  <!-- Estrada dourada com a carreta: mostra quanto da página já foi rolado. Só decoração. -->
+  <div class="cabecalho__estrada" aria-hidden="true">
+    <span class="cabecalho__trilha"></span>
+    <svg class="cabecalho__carreta" viewBox="0 0 48 20" focusable="false">
+      <rect class="carreta__bau" x="1" y="1.5" width="29" height="11.5" rx="1.5" />
+      <path class="carreta__cabine" d="M32 4.5h6.5l4.5 4.5v4H32z" />
+      <path class="carreta__janela" d="M34 6h4l2.6 2.6H34z" />
+      <rect class="carreta__chassi" x="1" y="13" width="44" height="1.6" rx="0.8" />
+      @for (x of rodas; track x) {
+        <g class="roda">
+          <circle [attr.cx]="x" cy="16.4" r="2.7" />
+          <path [attr.d]="'M' + x + ' 14.2v4.4M' + (x - 2.2) + ' 16.4h4.4'" />
+        </g>
+      }
+    </svg>
   </div>
 </header>

@@ -10,7 +10,7 @@ describe('HomePage', () => {
     const el = fixture.nativeElement as HTMLElement;
 
     const ids = Array.from(el.querySelectorAll('section[id]')).map((s) => s.id);
-    expect(ids).toEqual(['topo', 'desafio', 'solucoes', 'simulador', 'equipe', 'contato']);
+    expect(ids).toEqual(['topo', 'desafio', 'valor', 'solucoes', 'simulador', 'equipe', 'contato']);
   });
 
   it('tem um único H1', () => {

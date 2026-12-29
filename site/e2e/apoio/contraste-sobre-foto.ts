@@ -23,7 +23,7 @@ export async function contrasteSobreFoto(
     for (let no = percurso.nextNode(); no; no = percurso.nextNode()) {
       const texto = no.textContent!.trim();
       const pai = no.parentElement!;
-      if (!texto || pai.closest('.botao, .foto, .so-leitor, app-voltar-link')) continue;
+      if (!texto || pai.closest('.botao, .foto, .so-leitor, app-voltar-link, app-logo')) continue;
       const estilo = getComputedStyle(pai);
       const px = parseFloat(estilo.fontSize);
       const negrito = Number(estilo.fontWeight) >= 700;

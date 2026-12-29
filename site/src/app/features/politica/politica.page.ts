@@ -6,7 +6,7 @@ import { SeoService } from '../../core/seo.service';
 @Component({
   selector: 'app-politica-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1>Política de privacidade</h1>`,
+  template: `<div class="envoltorio pagina"><h1>Política de privacidade</h1></div>`,
 })
 export class PoliticaPage {
   constructor() {

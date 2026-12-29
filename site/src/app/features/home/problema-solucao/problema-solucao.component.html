@@ -1,0 +1,22 @@
+<div class="envoltorio">
+  <app-section-header
+    [numerada]="true"
+    rotulo="O desafio"
+    titulo="Sua operação vive apagando incêndio?"
+    subtitulo="Frota rodando, prazos apertados e informação espalhada em mil lugares. Quando a gestão não acompanha, o custo aparece no fim do mês — e o cliente sente primeiro."
+  />
+
+  <ul class="dores" role="list">
+    @for (dor of dores; track dor.titulo) {
+      <li>
+        <app-card>
+          <h3 class="dores__titulo">{{ dor.titulo }}</h3>
+          <p>{{ dor.texto }}</p>
+          <p class="dores__frente">
+            <span class="so-leitor">Frente que resolve: </span>{{ dor.frente }}
+          </p>
+        </app-card>
+      </li>
+    }
+  </ul>
+</div>

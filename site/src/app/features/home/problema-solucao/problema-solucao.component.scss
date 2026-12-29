@@ -1,0 +1,42 @@
+.dores {
+  display: grid;
+  gap: var(--espaco-3);
+  list-style: none;
+
+  app-card {
+    height: 100%;
+  }
+
+  &__titulo {
+    margin-bottom: var(--espaco-2);
+  }
+
+  // Liga a dor à frente da TD: é a "solução" da seção.
+  &__frente {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    color: var(--cor-destaque-texto);
+
+    // Seta decorativa: o texto alternativo vazio a esconde do leitor de tela.
+    &::before {
+      content: '→' / '';
+    }
+  }
+}
+
+// Duas colunas já no celular comum: em coluna única as 4 dores ocupavam quase uma tela inteira.
+@media (min-width: 360px) {
+  .dores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .dores {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -7,7 +7,9 @@ import { SeoService } from '../../core/seo.service';
 @Component({
   selector: 'app-servico-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1>{{ servico?.titulo ?? 'Serviço não encontrado' }}</h1>`,
+  template: `<div class="envoltorio pagina">
+    <h1>{{ servico?.titulo ?? 'Serviço não encontrado' }}</h1>
+  </div>`,
 })
 export class ServicoPage {
   private readonly slug = inject(ActivatedRoute).snapshot.paramMap.get('slug') ?? '';

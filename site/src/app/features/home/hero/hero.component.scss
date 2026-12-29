@@ -1,0 +1,111 @@
+.topo {
+  position: relative;
+  isolation: isolate;
+  // A seção vai de borda a borda; o texto respeita a largura do conteúdo.
+  padding: var(--espaco-6) var(--margem-lateral);
+  overflow: hidden;
+
+  // Foto da estrada sob o fundo do tema: 90% de cobertura deixa a foto como textura e mantém o
+  // texto com o contraste medido sobre `--cor-fundo`.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--cor-fundo) 90%, transparent),
+        color-mix(in srgb, var(--cor-fundo) 90%, transparent)
+      ),
+      url('/img/log-highway.jpg') center 40% / cover no-repeat;
+  }
+
+  &__conteudo {
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+  }
+
+  &__rotulo {
+    margin-bottom: var(--espaco-3);
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cor-destaque-texto);
+  }
+
+  &__titulo {
+    max-width: 14ch;
+    margin-bottom: var(--espaco-4);
+  }
+
+  &__destaque {
+    color: var(--cor-destaque-texto);
+  }
+
+  &__texto {
+    margin-bottom: var(--espaco-5);
+    font-size: var(--texto-normal);
+    color: var(--cor-texto-suave);
+
+    strong {
+      color: var(--cor-texto);
+    }
+  }
+
+  &__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-5);
+  }
+
+  &__modalidade {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-3) var(--espaco-5);
+  border-radius: var(--raio-pequeno);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-pequeno);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  &--whatsapp {
+    background: var(--cor-whatsapp);
+    color: var(--cor-sobre-whatsapp);
+  }
+
+  &--secundario {
+    border: 1.5px solid var(--cor-borda-forte);
+    color: var(--cor-texto);
+
+    &:hover {
+      border-color: var(--cor-destaque-texto);
+    }
+  }
+}
+
+// O texto de apoio fica em 16 px no celular, para o topo caber na primeira tela, e volta a 18 px
+// a partir do tablet.
+@media (min-width: 768px) {
+  .topo {
+    padding-block: var(--espaco-8);
+  }
+
+  .topo__texto {
+    margin-bottom: var(--espaco-6);
+    font-size: var(--texto-medio);
+  }
+}

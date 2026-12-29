@@ -68,6 +68,9 @@ Junta o que hoje está repetido em Desafio, Diferenciais/Benefícios e Modalidad
 
 - **RF2.1** No celular há **um** acesso fixo ao contato, o botão do WhatsApp. O botão-ícone do cabeçalho e a barra
   inferior de 5 itens deixam de existir.
+  **Decisão do usuário (29/12/2026):** para cumprir o RF2.2, o botão fixo aparece só depois de rolar meia tela ou no
+  fim da página, e não aparece sem JavaScript. Nesses casos o contato é o botão do topo ou da página e o link do
+  rodapé, ambos com o endereço completo no HTML.
 - **RF2.2** O acesso fixo não cobre texto nem botões de nenhuma seção na primeira tela, medido a 390 e 320 px.
 - **RF2.3** Todo link de WhatsApp tem o endereço completo no HTML servido (`https://wa.me/5567992039037`, número lido em
   `index.html:935`), sem depender de JavaScript.

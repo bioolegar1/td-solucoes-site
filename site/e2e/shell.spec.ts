@@ -16,8 +16,14 @@ test.describe('sem JavaScript', () => {
     test(`${caminho}: o botão do WhatsApp já tem o link completo no HTML`, async ({ page }) => {
       await page.goto(caminho);
 
-      const botao = page.getByRole('link', { name: 'Falar no WhatsApp' });
+      // O link completo sai no HTML (RF2.3). Sem JavaScript o botão fixo não aparece, então não
+      // cobre nada; o contato fica no topo e no rodapé, também com o link completo.
+      const botao = page.locator('app-whatsapp-fab a');
       await expect(botao).toHaveAttribute('href', new RegExp(`^${WHATSAPP}\\?text=`));
+      await expect(botao).toBeHidden();
+      await expect(
+        page.locator(`main a[href^="${WHATSAPP}"], footer a[href^="${WHATSAPP}"]`).first(),
+      ).toBeVisible();
       await expect(page.getByText('TD Soluções Logísticas').first()).toBeVisible();
     });
   }
@@ -55,6 +61,10 @@ async function textosNaPrimeiraTela(page: Page) {
       const texto = no.textContent!.trim();
       const pai = no.parentElement;
       if (!texto || !pai || pai.closest('app-whatsapp-fab, svg, script, style')) continue;
+      // Texto só para leitor de tela (`.so-leitor`): o nó de texto devolve o retângulo inteiro,
+      // mesmo recortado pela caixa de 1 px, mas nada aparece na tela.
+      const caixaDoPai = pai.getBoundingClientRect();
+      if (caixaDoPai.width <= 1 && caixaDoPai.height <= 1) continue;
       const estilo = getComputedStyle(pai);
       if (estilo.visibility === 'hidden' || estilo.display === 'none') continue;
       const faixa = document.createRange();
@@ -90,20 +100,28 @@ for (const tamanho of [
       await expect(nome).toBeVisible();
       await expect(nome).toHaveText(/TD Soluções\s+Logísticas/);
 
-      const fab = await page.getByRole('link', { name: 'Falar no WhatsApp' }).boundingBox();
-      expect(fab).not.toBeNull();
-      expect(fab!.width).toBeGreaterThanOrEqual(56);
-      expect(fab!.height).toBeGreaterThanOrEqual(56);
-      expect(fab!.y + fab!.height).toBeLessThanOrEqual(tamanho.height);
-
-      const cruzam = (await textosNaPrimeiraTela(page)).filter(
-        (c) =>
-          c.x < fab!.x + fab!.width &&
-          c.x + c.w > fab!.x &&
-          c.y < fab!.y + fab!.height &&
-          c.y + c.h > fab!.y,
+      // RF2.2, sem condição: na página longa o botão fixo fica escondido na primeira tela; na
+      // página curta ele aparece, e então não pode cruzar texto nenhum.
+      const fabLink = page.locator('app-whatsapp-fab a');
+      const rolagemPossivel = await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight,
       );
-      expect(cruzam, JSON.stringify(cruzam)).toEqual([]);
+      if (rolagemPossivel > 16) {
+        await expect(fabLink).toBeHidden();
+      } else {
+        await expect(fabLink).toBeVisible();
+        const fab = (await fabLink.boundingBox())!;
+        expect(fab.width).toBeGreaterThanOrEqual(56);
+        expect(fab.height).toBeGreaterThanOrEqual(56);
+        const cruzam = (await textosNaPrimeiraTela(page)).filter(
+          (c) =>
+            c.x < fab.x + fab.width &&
+            c.x + c.w > fab.x &&
+            c.y < fab.y + fab.height &&
+            c.y + c.h > fab.y,
+        );
+        expect(cruzam, JSON.stringify(cruzam)).toEqual([]);
+      }
 
       const rolagem = await page.evaluate(() => ({
         total: document.documentElement.scrollWidth,
@@ -137,4 +155,30 @@ test('o rodapé leva à política de privacidade por clique', async ({ page }) =
 
   await expect(page).toHaveURL(/\/politica-de-privacidade$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Política de privacidade');
+});
+
+test('na página longa, o botão fixo começa escondido e aparece ao rolar meia tela, com 56 px', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const fab = page.locator('app-whatsapp-fab a');
+
+  await expect(fab).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 500));
+
+  await expect(fab).toBeVisible();
+  const caixa = (await fab.boundingBox())!;
+  expect(caixa.width).toBeGreaterThanOrEqual(56);
+  expect(caixa.height).toBeGreaterThanOrEqual(56);
+  expect(caixa.y + caixa.height).toBeLessThanOrEqual(844);
+});
+
+test('na página que mal rola, o botão fixo aparece ao chegar no fim', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/politica-de-privacidade');
+  const fab = page.locator('app-whatsapp-fab a');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+  await expect(fab).toBeVisible();
 });

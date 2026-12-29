@@ -12,7 +12,7 @@ test('o HTML servido já vem pré-renderizado, sem depender de JavaScript', asyn
 
   expect(resposta.status()).toBe(200);
   // O componente raiz só tem este texto se o Angular o renderizou no build.
-  expect(html).toContain('TD Soluções Logísticas</h1>');
+  expect(html).toMatch(/<h1[^>]*>\s*Mais eficiência, menos custos/);
 });
 
 test('o site e a função respondem juntos no mesmo servidor', async ({ request }) => {

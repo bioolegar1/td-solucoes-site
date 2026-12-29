@@ -6,7 +6,7 @@ import { SeoService } from '../../core/seo.service';
 @Component({
   selector: 'app-nao-encontrada-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1>Página não encontrada</h1>`,
+  template: `<div class="envoltorio pagina"><h1>Página não encontrada</h1></div>`,
 })
 export class NaoEncontradaPage {
   constructor() {

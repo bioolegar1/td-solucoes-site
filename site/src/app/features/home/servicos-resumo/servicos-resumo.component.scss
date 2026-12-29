@@ -1,0 +1,40 @@
+.servicos {
+  display: grid;
+  gap: var(--espaco-3);
+  list-style: none;
+
+  app-card {
+    height: 100%;
+  }
+
+  // O título é o link da página do serviço: o nome acessível é o próprio serviço, sem "saiba mais".
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    min-height: var(--alvo-minimo);
+    text-decoration: none;
+
+    &::after {
+      content: '→' / '';
+      color: var(--cor-destaque-texto);
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__resumo {
+    margin-top: var(--espaco-1);
+    color: var(--cor-texto-suave);
+  }
+}
+
+@media (min-width: 768px) {
+  .servicos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

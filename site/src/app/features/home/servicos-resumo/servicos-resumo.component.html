@@ -1,0 +1,24 @@
+<div class="envoltorio">
+  <app-section-header
+    [numerada]="true"
+    rotulo="Nossas soluções"
+    titulo="A TD organiza sua operação de ponta a ponta"
+    subtitulo="Soluções em logística e gestão operacional, com uma equipe experiente e comprometida com o crescimento da sua empresa."
+  />
+
+  <ul class="servicos" role="list">
+    @for (servico of servicos; track servico.slug) {
+      <li>
+        <app-card variante="destaque">
+          <h3>
+            <a class="servicos__link" [routerLink]="['/servicos', servico.slug]">{{
+              servico.titulo
+            }}</a>
+          </h3>
+          <!-- Resumo: o primeiro item da frente. A lista completa fica na página do serviço. -->
+          <p class="servicos__resumo">{{ servico.itens[0] }}</p>
+        </app-card>
+      </li>
+    }
+  </ul>
+</div>

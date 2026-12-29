@@ -20,7 +20,7 @@ export class SiteHeaderComponent {
   // para links já compartilhados continuarem funcionando.
   protected readonly secoes = [
     { ancora: 'desafio', rotulo: 'O desafio' },
-    { ancora: 'solucoes', rotulo: 'Serviços' },
+    { ancora: 'solucoes', rotulo: 'Soluções' },
     { ancora: 'simulador', rotulo: 'Simulador' },
   ] as const;
 }

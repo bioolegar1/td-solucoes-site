@@ -1,6 +1,6 @@
 :host {
   display: block;
-  padding: var(--espaco-5);
+  padding: var(--espaco-4);
   background: var(--cor-superficie);
   color: var(--cor-texto);
   border: 1px solid var(--cor-borda);
@@ -14,4 +14,10 @@
 :host(.card--destaque) {
   border-color: var(--cor-borda-destaque);
   border-top-width: 4px;
+}
+
+@media (min-width: 768px) {
+  :host {
+    padding: var(--espaco-5);
+  }
 }

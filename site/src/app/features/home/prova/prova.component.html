@@ -1,0 +1,70 @@
+<div class="envoltorio">
+  <app-section-header
+    [numerada]="true"
+    rotulo="Quem conduz"
+    titulo="Gente que conhece a estrada e a gestão"
+  />
+
+  @if (clientes().length > 0) {
+    <div class="prova__clientes">
+      <h3 class="prova__subtitulo">Clientes</h3>
+      <ul class="prova__lista-clientes" role="list">
+        @for (cliente of clientes(); track cliente.nome) {
+          <li>
+            @if (cliente.logo; as logo) {
+              <img [src]="logo" [alt]="cliente.nome" width="160" height="64" loading="lazy" />
+            } @else {
+              {{ cliente.nome }}
+            }
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (depoimentos().length > 0) {
+    <div class="prova__depoimentos">
+      <h3 class="prova__subtitulo">Depoimentos</h3>
+      <div class="prova__grade">
+        @for (depoimento of depoimentos(); track depoimento.nome) {
+          <app-card>
+            <figure>
+              <blockquote>{{ depoimento.texto }}</blockquote>
+              <figcaption>
+                <strong>{{ depoimento.nome }}</strong>
+                <span class="prova__cargo">{{ depoimento.cargo }}, {{ depoimento.empresa }}</span>
+              </figcaption>
+            </figure>
+          </app-card>
+        }
+      </div>
+    </div>
+  }
+
+  <ul class="prova__grade" role="list">
+    @for (pessoa of equipe; track pessoa.nome) {
+      <li>
+        <app-card class="pessoa">
+          <img
+            class="pessoa__foto"
+            [src]="pessoa.foto.src"
+            [alt]="pessoa.nome"
+            [attr.width]="pessoa.foto.largura"
+            [attr.height]="pessoa.foto.altura"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <h3>{{ pessoa.nome }}</h3>
+            <p class="pessoa__cargo">{{ pessoa.cargo }}</p>
+            <ul class="pessoa__formacao">
+              @for (item of pessoa.formacao; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          </div>
+        </app-card>
+      </li>
+    }
+  </ul>
+</div>

@@ -11,6 +11,20 @@ export interface Servico {
   seo: SeoInfo & { titulo: string };
 }
 
+export interface Dor {
+  titulo: string;
+  texto: string;
+  /** Slug da frente que resolve a dor. */
+  servico: string;
+}
+
+export interface Pessoa {
+  nome: string;
+  cargo: string;
+  formacao: readonly string[];
+  foto: { src: string; largura: number; altura: number };
+}
+
 // `autorizado: true` é um tipo literal: cliente ou depoimento sem autorização de uso não compila.
 export interface Cliente {
   nome: string;

@@ -32,12 +32,12 @@ um espaço reservado. Atende RF1.1–RF1.4, RF5.2–RF5.5 e O1.
 
 ## Subtarefas
 
-- [ ] 4.1 Criar `features/home/hero/` e `problema-solucao/` (com `conteudo/dores.ts`).
-- [ ] 4.2 Criar `features/home/servicos-resumo/`.
-- [ ] 4.3 Criar `features/home/prova/`, com clientes, depoimentos e equipe.
-- [ ] 4.4 Montar a `HomePage` com espaços reservados para o simulador e o contato, e preencher o `SeoService` da
+- [x] 4.1 Criar `features/home/hero/` e `problema-solucao/` (com `conteudo/dores.ts`).
+- [x] 4.2 Criar `features/home/servicos-resumo/`.
+- [x] 4.3 Criar `features/home/prova/`, com clientes, depoimentos e equipe.
+- [x] 4.4 Montar a `HomePage` com espaços reservados para o simulador e o contato, e preencher o `SeoService` da
   página.
-- [ ] 4.5 Escrever os testes e o relatório `4_task_relatorio.md` com a altura medida e prints a 390 e 320 px nos dois
+- [x] 4.5 Escrever os testes e o relatório `4_task_relatorio.md` com a altura medida e prints a 390 e 320 px nos dois
   temas.
 
 ## Detalhes de Implementação
@@ -51,9 +51,9 @@ Ver techspec.md, seções **Componentes** e **Models/Interfaces**, e o PRD (F1, 
 
 ### Frontend (se aplicável)
 
-- [ ] Criar o model `Dor` e `conteudo/dores.ts`
-- [ ] Criar os componentes das 4 seções e a `HomePage`
-- [ ] Estilização com os tokens
+- [x] Criar o model `Dor` e `conteudo/dores.ts`
+- [x] Criar os componentes das 4 seções e a `HomePage`
+- [x] Estilização com os tokens
 
 ## Critérios de Sucesso
 
@@ -72,13 +72,13 @@ Ver techspec.md, seções **Componentes** e **Models/Interfaces**, e o PRD (F1, 
 
 ### Frontend
 
-- [ ] `prova.component.spec.ts`: sem clientes nem depoimentos, nenhum título de seção vazio é renderizado
-- [ ] `servicos-resumo.component.spec.ts`: 4 links com os slugs certos
-- [ ] `home.page.spec.ts`: ordem das seções
+- [x] `prova.component.spec.ts`: sem clientes nem depoimentos, nenhum título de seção vazio é renderizado
+- [x] `servicos-resumo.component.spec.ts`: 4 links com os slugs certos
+- [x] `home.page.spec.ts`: ordem das seções
 
 ### Integração
 
-- [ ] `e2e/home.spec.ts`, nos dois temas:
+- [x] `e2e/home.spec.ts`, nos dois temas:
   - altura total ≤ orçamento;
   - texto ≥ 14 px;
   - alvo ≥ 44 px;

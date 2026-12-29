@@ -3,6 +3,7 @@ import { EMPRESA } from '../../conteudo/empresa';
 import { SeoService } from '../../core/seo.service';
 import { CardComponent } from '../../shared/card/card.component';
 import { SectionHeaderComponent } from '../../shared/section-header/section-header.component';
+import { VoltarLinkComponent } from '../../shared/voltar-link.component';
 
 /**
  * Política de privacidade (RF8.1). Rascunho escrito a partir do que o site faz de verdade (formulário,
@@ -12,7 +13,7 @@ import { SectionHeaderComponent } from '../../shared/section-header/section-head
 @Component({
   selector: 'app-politica-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CardComponent, SectionHeaderComponent],
+  imports: [CardComponent, SectionHeaderComponent, VoltarLinkComponent],
   templateUrl: './politica.page.html',
   styles: `
     .politica section {

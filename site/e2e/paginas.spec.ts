@@ -97,3 +97,33 @@ for (const tema of ['light', 'dark'] as const) {
     }
   }
 }
+
+test('na página de serviço, o link "Voltar para as soluções" aparece no alto e leva à seção de serviços', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#solucoes a[href="/servicos/gestao-logistica-operacional"]').click();
+
+  const voltar = page.getByRole('link', { name: 'Voltar para as soluções' });
+  await expect(voltar).toBeVisible();
+  const caixa = (await voltar.boundingBox())!;
+  expect(caixa.y).toBeLessThan(200);
+  expect(caixa.height).toBeGreaterThanOrEqual(44);
+
+  await voltar.click();
+  await expect(page).toHaveURL(/\/#solucoes$/);
+  await expect(page.locator('#solucoes')).toBeInViewport();
+});
+
+test('na política, o link "Voltar para o início" aparece no alto e leva à página inicial', async ({
+  page,
+}) => {
+  await page.goto('/politica-de-privacidade');
+  const voltar = page.getByRole('link', { name: 'Voltar para o início' });
+
+  await expect(voltar).toBeVisible();
+  expect((await voltar.boundingBox())!.y).toBeLessThan(200);
+  await voltar.click();
+  await expect(page).toHaveURL(/\/$/);
+});

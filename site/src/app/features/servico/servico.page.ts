@@ -7,6 +7,7 @@ import type { Dor, Servico } from '../../conteudo/tipos';
 import { SeoService } from '../../core/seo.service';
 import { CardComponent } from '../../shared/card/card.component';
 import { SectionHeaderComponent } from '../../shared/section-header/section-header.component';
+import { VoltarLinkComponent } from '../../shared/voltar-link.component';
 import { whatsappUrl } from '../../shared/whatsapp';
 import { NaoEncontradaPage } from '../nao-encontrada/nao-encontrada.page';
 
@@ -23,7 +24,13 @@ interface Pagina {
 @Component({
   selector: 'app-servico-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, CardComponent, SectionHeaderComponent, NaoEncontradaPage],
+  imports: [
+    RouterLink,
+    CardComponent,
+    SectionHeaderComponent,
+    NaoEncontradaPage,
+    VoltarLinkComponent,
+  ],
   templateUrl: './servico.page.html',
   styleUrl: './servico.page.scss',
 })

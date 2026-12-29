@@ -137,3 +137,17 @@ Resultado: `ng test` 98 passed, `npx playwright test` 92 passed, `format:check` 
 O1 e o2 foram passados para a `9_task.md`: o sitemap tem 6 URLs, sem `/404`, e revogar o aceite precisa apagar os
 cookies do GA (`autoClear`). O o3 (nenhum teste unitário do card da 404) e o o4 (troca de lugar entre razão social e
 CNPJ invisível enquanto tudo for `PENDENTE`) ficam registrados. A 10.0 barra `PENDENTE` no build.
+
+## Ajuste pedido pelo usuário (29/12/2026): botão de voltar nas páginas internas
+
+"Quando entra nas subpáginas, não tem botão de voltar de fácil visualização."
+
+- Componente `shared/voltar-link.component.ts`: link com seta, 44 px de altura, no alto da página.
+- Página de serviço: "← Voltar para as soluções", que leva a `/#solucoes`.
+- Política: "← Voltar para o início". A 404 já tinha "Voltar para a página inicial".
+- E2E em `paginas.spec.ts`:
+  - no serviço, o link está visível a menos de 200 px do topo, tem 44 px de altura, leva a `/#solucoes` e a seção
+    aparece na tela;
+  - na política, o link leva a `/`.
+- Revert-check: sem o link no serviço, 1 failed.
+- Resultado: `ng test` 98 passed, `npx playwright test` 97 passed.

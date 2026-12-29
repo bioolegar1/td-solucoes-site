@@ -88,6 +88,8 @@
     // O cabeçalho fica por cima do topo (transparente): o texto começa abaixo dele, com 50 px a mais
     // de respiro (pedido do usuário, 29/12/2026).
     padding-top: calc(var(--altura-cabecalho) + var(--espaco-8) + 50px);
+    // E 50 px a mais antes da faixa amarela (pedido do usuário).
+    padding-bottom: calc(var(--espaco-8) + 50px);
   }
 
   .topo__texto {

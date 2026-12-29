@@ -503,3 +503,35 @@ test.describe('cards de "Nossas soluções"', () => {
     expect(resumo).toBeGreaterThanOrEqual(18);
   });
 });
+
+// Pedido do usuário: seções menos coladas (32 px no celular, 64 px no tablet, 80 px no desktop) e
+// 50 px a mais entre o texto do topo e a faixa amarela.
+for (const [largura, minimo] of [
+  [390, 32],
+  [768, 64],
+  [1280, 80],
+] as const) {
+  test(`a ${largura} px, cada seção tem pelo menos ${minimo} px de respiro em cima e embaixo`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+    const respiros = await page.locator('.secao-home').evaluateAll((ss) =>
+      ss.map((s) => {
+        const e = getComputedStyle(s);
+        return Math.min(parseFloat(e.paddingTop), parseFloat(e.paddingBottom));
+      }),
+    );
+    for (const r of respiros) expect(r).toBeGreaterThanOrEqual(minimo);
+  });
+}
+
+test('a 1280 px, a faixa amarela fica pelo menos 114 px abaixo do texto do topo (50 px a mais)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const conteudo = (await page.locator('#topo .topo__conteudo').boundingBox())!;
+  const faixa = (await page.locator('.faixa-secao').boundingBox())!;
+  expect(faixa.y - (conteudo.y + conteudo.height)).toBeGreaterThanOrEqual(113);
+});

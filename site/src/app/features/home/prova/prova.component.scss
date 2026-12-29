@@ -115,7 +115,8 @@ blockquote {
   margin-top: auto;
 }
 
-.pessoa__formacao {
+// Respiro entre as etiquetas e o botão do WhatsApp, só quando o número está configurado.
+.pessoa__formacao:has(+ .pessoa__whatsapp) {
   margin-bottom: var(--espaco-3);
 }
 

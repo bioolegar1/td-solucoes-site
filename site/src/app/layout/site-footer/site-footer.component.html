@@ -1,0 +1,50 @@
+<footer class="rodape">
+  <div class="rodape__conteudo">
+    <div class="rodape__marca">
+      <app-logo />
+      <div>
+        <p class="rodape__nome">{{ empresa.nome }}</p>
+        <p class="rodape__slogan">{{ empresa.slogan }}</p>
+      </div>
+    </div>
+
+    <dl class="rodape__dados">
+      <div>
+        <dt>Razão social</dt>
+        <dd>{{ empresa.razaoSocial }}</dd>
+      </div>
+      <div>
+        <dt>CNPJ</dt>
+        <dd>{{ empresa.cnpj }}</dd>
+      </div>
+      <div>
+        <dt>Região atendida</dt>
+        <dd>{{ empresa.regiao }}</dd>
+      </div>
+      <div>
+        <dt>E-mail</dt>
+        <dd>
+          @if (emailInformado) {
+            <a class="rodape__link" [href]="'mailto:' + empresa.email">{{ empresa.email }}</a>
+          } @else {
+            {{ empresa.email }}
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>WhatsApp</dt>
+        <dd>
+          <a class="rodape__link" [href]="whatsapp" target="_blank" rel="noopener"
+            >{{ empresa.whatsappExibicao
+            }}<span class="rodape__nova-aba"> (abre em nova aba)</span></a
+          >
+        </dd>
+      </div>
+    </dl>
+
+    <div class="rodape__base">
+      <a class="rodape__link" routerLink="/politica-de-privacidade">Política de privacidade</a>
+      <p>© {{ ano }} {{ empresa.nome }}</p>
+    </div>
+  </div>
+</footer>

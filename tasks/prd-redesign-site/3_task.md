@@ -41,14 +41,14 @@ Também cria os arquivos de conteúdo tipados, o `SeoService` e as rotas, com o 
 
 ## Subtarefas
 
-- [ ] 3.1 Criar os modelos e os arquivos de `conteudo/`.
-- [ ] 3.2 Criar `whatsappUrl` e o `WhatsappFabComponent`.
-- [ ] 3.3 Criar o `SiteHeaderComponent` e o `SiteFooterComponent` no `App`.
-- [ ] 3.4 Criar o `SeoService`.
-- [ ] 3.5 Criar as rotas, as páginas provisórias (`HomePage`, `ServicoPage`, `PoliticaPage`, `NaoEncontradaPage`, cada
+- [x] 3.1 Criar os modelos e os arquivos de `conteudo/`.
+- [x] 3.2 Criar `whatsappUrl` e o `WhatsappFabComponent`.
+- [x] 3.3 Criar o `SiteHeaderComponent` e o `SiteFooterComponent` no `App`.
+- [x] 3.4 Criar o `SeoService`.
+- [x] 3.5 Criar as rotas, as páginas provisórias (`HomePage`, `ServicoPage`, `PoliticaPage`, `NaoEncontradaPage`, cada
   uma só com o H1) e o prerender dos 4 slugs.
-- [ ] 3.6 Copiar as 9 imagens de `original/` para `site/public/img/` sem alterá-las.
-- [ ] 3.7 Escrever os testes e o relatório `3_task_relatorio.md`.
+- [x] 3.6 Copiar as 9 imagens de `original/` para `site/public/img/` sem alterá-las.
+- [x] 3.7 Escrever os testes e o relatório `3_task_relatorio.md`.
 
 ## Detalhes de Implementação
 
@@ -60,11 +60,11 @@ Ver techspec.md, seções **Componentes**, **Services** (`SeoService`), **Models
 
 ### Frontend (se aplicável)
 
-- [ ] Criar `conteudo/*.ts` e os modelos
-- [ ] Criar `core/seo.service.ts` e `shared/whatsapp.ts`
-- [ ] Criar `layout/site-header/`, `layout/site-footer/` e `layout/whatsapp-fab/`
-- [ ] Adicionar as rotas e as páginas provisórias
-- [ ] Estilização com os tokens da 2.0
+- [x] Criar `conteudo/*.ts` e os modelos
+- [x] Criar `core/seo.service.ts` e `shared/whatsapp.ts`
+- [x] Criar `layout/site-header/`, `layout/site-footer/` e `layout/whatsapp-fab/`
+- [x] Adicionar as rotas e as páginas provisórias
+- [x] Estilização com os tokens da 2.0
 
 ## Critérios de Sucesso
 
@@ -83,14 +83,14 @@ Ver techspec.md, seções **Componentes**, **Services** (`SeoService`), **Models
 
 ### Frontend
 
-- [ ] `whatsapp.spec.ts`: número, codificação do texto e origem
-- [ ] `servicos.spec.ts`: 4 slugs únicos e `seo` preenchido em todos
-- [ ] `seo.service.spec.ts`: título, descrição e canonical por rota
-- [ ] `site-header.component.spec.ts`: nome da marca presente; nenhum link de contato no cabeçalho
+- [x] `whatsapp.spec.ts`: número, codificação do texto e origem
+- [x] `servicos.spec.ts`: 4 slugs únicos e `seo` preenchido em todos
+- [x] `seo.service.spec.ts`: título, descrição e canonical por rota
+- [x] `site-header.component.spec.ts`: nome da marca presente; nenhum link de contato no cabeçalho
 
 ### Integração
 
-- [ ] `e2e/shell.spec.ts`:
+- [x] `e2e/shell.spec.ts`:
   - com `javaScriptEnabled: false`, o `href` do WhatsApp existe em `/` e em uma página de serviço;
   - a 390 e 320 px, o retângulo do botão fixo não cruza nenhum elemento com texto visível na primeira tela;
   - sem rolagem horizontal nas duas larguras.

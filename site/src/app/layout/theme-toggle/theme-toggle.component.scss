@@ -1,0 +1,40 @@
+.tema {
+  display: grid;
+  place-items: center;
+  width: var(--alvo-minimo);
+  height: var(--alvo-minimo);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: var(--raio-medio);
+  background: transparent;
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition:
+    border-color var(--duracao-rapida) var(--curva-padrao),
+    color var(--duracao-rapida) var(--curva-padrao);
+
+  &:hover {
+    border-color: var(--cor-destaque-texto);
+    color: var(--cor-destaque-texto);
+  }
+
+  &__icone {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  // O ícone mostra o tema para onde o clique leva. Segue o `data-theme` do <html>, e não o
+  // `aria-pressed`: o HTML pré-renderizado não sabe o tema do visitante, e o script inline sabe.
+  &__icone--sol {
+    display: none;
+  }
+}
+
+:host-context(html[data-theme='dark']) {
+  .tema__icone--sol {
+    display: block;
+  }
+
+  .tema__icone--lua {
+    display: none;
+  }
+}

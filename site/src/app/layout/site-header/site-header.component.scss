@@ -1,0 +1,80 @@
+// No celular o cabeçalho rola junto com a página: o fixo de 70 px do site antigo tomava a tela.
+.cabecalho {
+  background: var(--cor-fundo);
+  border-bottom: 1px solid var(--cor-borda);
+
+  &__conteudo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-4);
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+    padding: var(--espaco-3) var(--margem-lateral);
+  }
+
+  &__nav {
+    display: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    padding: 0 var(--espaco-3);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--cor-texto-suave);
+
+    &:hover {
+      color: var(--cor-texto);
+    }
+  }
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-3);
+  min-height: var(--alvo-minimo);
+  margin-right: auto;
+  text-decoration: none;
+
+  &__nome {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  &__principal {
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-normal);
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cor-texto);
+  }
+
+  &__complemento {
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--cor-destaque-texto);
+  }
+}
+
+@media (min-width: 768px) {
+  :host {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .cabecalho__nav {
+    display: flex;
+    gap: var(--espaco-2);
+  }
+}

@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  padding: var(--espaco-5);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-card);
+}
+
+// Destaque: borda e filete superior no dourado da marca. Não muda o fundo, para o texto
+// manter o contraste medido sobre `--cor-superficie`. A borda é o que distingue a variante,
+// então usa o token com 3:1 medido nos dois temas.
+:host(.card--destaque) {
+  border-color: var(--cor-borda-destaque);
+  border-top-width: 4px;
+}

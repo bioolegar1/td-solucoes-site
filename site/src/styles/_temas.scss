@@ -1,0 +1,60 @@
+// Cores dos dois temas, todas tiradas de `original/index.html` (paleta mantida, RF4.3):
+// escuro nos tokens de `:31-44`, claro nas regras `html[data-theme=light]` de `:380-470`.
+// Contraste medido em `e2e/tema.spec.ts`; os valores estão em `2_task_relatorio.md`.
+
+@mixin tema-claro {
+  --cor-fundo: #f3f0e9;
+  --cor-fundo-alt: #eae5db;
+  --cor-superficie: #ffffff;
+  --cor-texto: #0b1b33;
+  --cor-texto-suave: #44546e;
+  --cor-destaque: #f6b50c;
+  // O dourado da marca não chega a 4,5:1 no fundo claro; este tom escuro (`:400`) é o do texto.
+  --cor-destaque-texto: #8a5f00;
+  --cor-sobre-destaque: #061227;
+  --cor-borda: rgba(10, 28, 56, 0.14);
+  --cor-borda-forte: #6a7a90;
+  // Borda do card de destaque: o dourado `#f6b50c` dá 1,82:1 no branco; este tom dá 5,65:1.
+  --cor-borda-destaque: #8a5f00;
+  --cor-foco: #8a5f00;
+  --cor-whatsapp: #25d366;
+  // Texto branco sobre o verde dá 1,98:1; o azul-marinho dá 9,42:1.
+  --cor-sobre-whatsapp: #061227;
+  --sombra-card: 0 22px 44px -30px rgba(10, 28, 56, 0.33);
+  color-scheme: light;
+}
+
+@mixin tema-escuro {
+  --cor-fundo: #040c18;
+  --cor-fundo-alt: #061227;
+  --cor-superficie: #0a1c38;
+  --cor-texto: #ffffff;
+  --cor-texto-suave: #c3d2e8;
+  --cor-destaque: #f6b50c;
+  --cor-destaque-texto: #ffd45e;
+  --cor-sobre-destaque: #061227;
+  --cor-borda: rgba(246, 181, 12, 0.22);
+  --cor-borda-forte: #8ba0bf;
+  --cor-borda-destaque: #f6b50c;
+  --cor-foco: #ffd45e;
+  --cor-whatsapp: #25d366;
+  --cor-sobre-whatsapp: #061227;
+  --sombra-card: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+// O script do `index.html` sempre grava `data-theme`. Sem JavaScript, vale a preferência do sistema.
+:root,
+:root[data-theme='light'] {
+  @include tema-claro;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include tema-escuro;
+  }
+}
+
+:root[data-theme='dark'] {
+  @include tema-escuro;
+}

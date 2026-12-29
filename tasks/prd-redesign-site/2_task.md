@@ -38,13 +38,13 @@ Atende RF3.1–RF3.4, RF4.1–RF4.3 e RF4.5.
 
 ## Subtarefas
 
-- [ ] 2.1 Criar `src/styles/_tokens.scss`, `_temas.scss`, `_base.scss` e `_tipografia.scss` (mobile-first, BEM).
-- [ ] 2.2 Criar o script anti-flash no `index.html` e o `ThemeService`.
-- [ ] 2.3 Criar o `ThemeToggleComponent`.
-- [ ] 2.4 Criar o `CardComponent` e o `SectionHeaderComponent` em `src/app/shared/`.
-- [ ] 2.5 Criar uma página temporária `/_vitrine` (só em desenvolvimento, fora do prerender de produção) que mostra os
+- [x] 2.1 Criar `src/styles/_tokens.scss`, `_temas.scss`, `_base.scss` e `_tipografia.scss` (mobile-first, BEM).
+- [x] 2.2 Criar o script anti-flash no `index.html` e o `ThemeService`.
+- [x] 2.3 Criar o `ThemeToggleComponent`.
+- [x] 2.4 Criar o `CardComponent` e o `SectionHeaderComponent` em `src/app/shared/`.
+- [x] 2.5 Criar uma página temporária `/_vitrine` (só em desenvolvimento, fora do prerender de produção) que mostra os
   componentes nos dois temas para conferência.
-- [ ] 2.6 Escrever os testes e o relatório `2_task_relatorio.md` com prints dos dois temas.
+- [x] 2.6 Escrever os testes e o relatório `2_task_relatorio.md` com prints dos dois temas.
 
 ## Detalhes de Implementação
 
@@ -58,9 +58,9 @@ reduzir movimento).
 
 ### Frontend (se aplicável)
 
-- [ ] Criar `core/theme.service.ts`
-- [ ] Criar `layout/theme-toggle/`, `shared/card/` e `shared/section-header/`
-- [ ] Estilização SCSS com tokens
+- [x] Criar `core/theme.service.ts`
+- [x] Criar `layout/theme-toggle/`, `shared/card/` e `shared/section-header/`
+- [x] Estilização SCSS com tokens
 
 ## Critérios de Sucesso
 
@@ -79,13 +79,13 @@ reduzir movimento).
 
 ### Frontend
 
-- [ ] `theme.service.spec.ts`: alterna, grava e lê o atributo já aplicado
-- [ ] `theme-toggle.component.spec.ts`: `aria-pressed` e nome acessível mudam com o tema
-- [ ] `card.component.spec.ts` e `section-header.component.spec.ts`: variante e numeração
+- [x] `theme.service.spec.ts`: alterna, grava e lê o atributo já aplicado
+- [x] `theme-toggle.component.spec.ts`: `aria-pressed` e nome acessível mudam com o tema
+- [x] `card.component.spec.ts` e `section-header.component.spec.ts`: variante e numeração
 
 ### Integração
 
-- [ ] `e2e/tema.spec.ts`:
+- [x] `e2e/tema.spec.ts`:
   - com `colorScheme: 'dark'` e `'light'`, o `data-theme` já vem certo no primeiro `DOMContentLoaded`;
   - a troca persiste após recarregar;
   - com `reducedMotion: 'reduce'`, `getAnimations()` vazio.

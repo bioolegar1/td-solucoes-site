@@ -1,0 +1,73 @@
+.rodape {
+  background: var(--cor-fundo-alt);
+  border-top: 1px solid var(--cor-borda);
+  color: var(--cor-texto-suave);
+  font-size: var(--texto-pequeno);
+
+  &__conteudo {
+    display: grid;
+    gap: var(--espaco-5);
+    max-width: var(--largura-conteudo);
+    margin: 0 auto;
+    // Fim da página livre para o botão fixo do WhatsApp não cobrir o rodapé.
+    padding: var(--espaco-6) var(--margem-lateral) var(--reserva-fab);
+  }
+
+  &__marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+  }
+
+  &__nome {
+    font-family: var(--fonte-titulo);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cor-texto);
+  }
+
+  &__dados {
+    display: grid;
+    gap: var(--espaco-3);
+
+    dt {
+      font-weight: 700;
+      color: var(--cor-texto);
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    color: var(--cor-texto);
+    text-underline-offset: 3px;
+  }
+
+  &__base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2) var(--espaco-5);
+    padding-top: var(--espaco-4);
+    border-top: 1px solid var(--cor-borda);
+  }
+}
+
+@media (min-width: 768px) {
+  .rodape__dados {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+// Aviso só para leitor de tela: o link abre o WhatsApp em outra aba.
+.rodape__nova-aba {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

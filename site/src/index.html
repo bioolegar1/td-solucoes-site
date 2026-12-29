@@ -1,11 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <title>TdSite</title>
+    <!--
+      Aplica o tema antes de qualquer CSS, para a primeira pintura já sair no tema certo (RF3.4).
+      Ordem: escolha salva em `td-theme` (mesma chave e valores do site antigo), senão a preferência do sistema.
+    -->
+    <script>
+      (function () {
+        var tema = null;
+        try {
+          tema = localStorage.getItem('td-theme');
+        } catch (e) {}
+        if (tema !== 'light' && tema !== 'dark') {
+          tema =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', tema);
+      })();
+    </script>
+    <title>TD Soluções Logísticas</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" href="img/favicon.png" />
+    <link rel="apple-touch-icon" href="img/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+    />
   </head>
   <body>
     <app-root></app-root>

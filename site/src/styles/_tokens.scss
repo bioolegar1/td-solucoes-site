@@ -1,0 +1,48 @@
+// Tokens que não mudam com o tema: espaço, raio, tipografia e movimento.
+// As cores ficam em `_temas.scss`.
+:root {
+  // Espaço em múltiplos de 4 px.
+  --espaco-1: 0.25rem;
+  --espaco-2: 0.5rem;
+  --espaco-3: 0.75rem;
+  --espaco-4: 1rem;
+  --espaco-5: 1.5rem;
+  --espaco-6: 2rem;
+  --espaco-7: 3rem;
+  --espaco-8: 4rem;
+
+  --raio-pequeno: 4px;
+  --raio-medio: 12px;
+  --raio-grande: 16px;
+
+  --largura-conteudo: 1200px;
+  --margem-lateral: 1rem;
+
+  // Famílias de `original/index.html:29` (Google Fonts, decisão do usuário).
+  --fonte-display: 'Anton', 'Arial Narrow', sans-serif;
+  --fonte-titulo: 'Archivo', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+
+  // Nenhum texto do site fica abaixo de 14 px (RF4.5): `--texto-pequeno` é o piso.
+  --texto-pequeno: 0.875rem;
+  --texto-normal: 1rem;
+  --texto-medio: 1.125rem;
+  --texto-grande: 1.375rem;
+  --titulo-secao: clamp(1.75rem, 1.2rem + 2.6vw, 3rem);
+  --titulo-pagina: clamp(2.25rem, 1.4rem + 4.4vw, 4.5rem);
+
+  --alvo-minimo: 44px;
+  // Botão fixo do WhatsApp (techspec: alvo de 56 px) e o espaço que o rodapé reserva para ele.
+  --tamanho-fab: 3.5rem;
+  --reserva-fab: calc(var(--tamanho-fab) + 2 * var(--margem-lateral) + env(safe-area-inset-bottom));
+
+  --duracao-rapida: 150ms;
+  --duracao-media: 250ms;
+  --curva-padrao: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --margem-lateral: 1.5rem;
+  }
+}

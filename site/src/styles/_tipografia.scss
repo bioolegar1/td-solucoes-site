@@ -1,0 +1,41 @@
+body {
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-normal);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--cor-texto);
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--fonte-display);
+  font-weight: 400;
+  font-size: var(--titulo-pagina);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: var(--titulo-secao);
+}
+
+h3 {
+  font-size: var(--texto-grande);
+}
+
+p {
+  max-width: 68ch;
+}
+
+small {
+  font-size: var(--texto-pequeno);
+}

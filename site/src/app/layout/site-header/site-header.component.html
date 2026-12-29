@@ -1,0 +1,21 @@
+<header class="cabecalho">
+  <div class="cabecalho__conteudo">
+    <a class="marca" routerLink="/">
+      <app-logo />
+      <span class="marca__nome">
+        <!-- `&ngsp;` mantém o espaço que o compilador do Angular tiraria entre os dois spans. -->
+        <span class="marca__principal">TD Soluções</span>&ngsp;<span class="marca__complemento"
+          >Logísticas</span
+        >
+      </span>
+    </a>
+
+    <nav class="cabecalho__nav" aria-label="Seções da página inicial">
+      @for (secao of secoes; track secao.ancora) {
+        <a class="cabecalho__link" routerLink="/" [fragment]="secao.ancora">{{ secao.rotulo }}</a>
+      }
+    </nav>
+
+    <app-theme-toggle />
+  </div>
+</header>

@@ -5,17 +5,24 @@
   padding: var(--espaco-6) 0;
   overflow: hidden;
 
-  // Foto da estrada sob o fundo do tema: 90% de cobertura deixa a foto como textura e mantém o
-  // texto com o contraste medido sobre `--cor-fundo`.
+  // Foto da estrada sob o fundo do tema. O contraste do texto sobre a foto é medido pixel a pixel
+  // (relatório da 4.0, ajuste da foto de fundo).
+  // No celular o texto ocupa a largura toda: a cobertura fica igual de ponta a ponta. O degradê, com
+  // mais foto à direita, vale a partir de 768 px (contraste medido em e2e/home.spec.ts).
+  --cobertura-lado-efetiva: var(--cobertura-topo-texto);
+
   &::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
+    // Degradê como o do original (`original/index.html:96-98`): forte atrás do texto, à esquerda, e mais
+    // leve à direita. A cobertura é por tema (`--cobertura-topo-*`): no claro a foto aparecia pouco.
     background:
       linear-gradient(
-        color-mix(in srgb, var(--cor-fundo) 90%, transparent),
-        color-mix(in srgb, var(--cor-fundo) 90%, transparent)
+        90deg,
+        color-mix(in srgb, var(--cor-fundo) var(--cobertura-topo-texto), transparent),
+        color-mix(in srgb, var(--cor-fundo) var(--cobertura-lado-efetiva), transparent)
       ),
       url('/img/log-highway.jpg') center 40% / cover no-repeat;
   }
@@ -49,7 +56,9 @@
   &__texto {
     margin-bottom: var(--espaco-5);
     font-size: var(--texto-normal);
-    color: var(--cor-texto-suave);
+    // Texto principal, e não o suave: sobre a foto mais visível do tema claro, o suave ficava com
+    // 3,81:1 (medido em e2e/home.spec.ts, contraste sobre a foto).
+    color: var(--cor-texto);
 
     strong {
       color: var(--cor-texto);
@@ -74,6 +83,7 @@
 // a partir do tablet.
 @media (min-width: 768px) {
   .topo {
+    --cobertura-lado-efetiva: var(--cobertura-topo-lado);
     padding-block: var(--espaco-8);
   }
 

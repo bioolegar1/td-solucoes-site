@@ -12,6 +12,17 @@
       }
       <li>Diagnóstico inicial gratuito</li>
     </ul>
+    <!-- Pedido do usuário: quem prefere não preencher o formulário chama direto pelo WhatsApp. -->
+    <a
+      class="botao botao--whatsapp contato__whatsapp"
+      [href]="whatsapp"
+      target="_blank"
+      rel="noopener"
+    >
+      <app-icone-whatsapp />
+      <span>Chamar no WhatsApp: {{ whatsappExibicao }}</span>
+      <span class="so-leitor"> (abre em nova aba)</span>
+    </a>
   </div>
 
   <app-card>

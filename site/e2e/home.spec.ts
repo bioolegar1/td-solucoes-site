@@ -6,10 +6,11 @@ import {
   textosMenoresQue14,
   violacoesGraves,
 } from './apoio/medidas';
+import { contrasteSobreFoto } from './apoio/contraste-sobre-foto';
 
-// Meta O1 do PRD: a página inteira a 390×844 com no máximo 7 telas (5.908 px). Na tarefa 4.0 o
-// orçamento só do conteúdo dela era 3.000 px; a partir da 5.0 vale a meta da página inteira.
-const META_PAGINA = 5908;
+// Meta O1 do PRD: a página inteira a 390×844 com no máximo 6.000 px. Era 5.908 (7 telas); o usuário a
+// subiu em 29/12/2026, para caber o WhatsApp da equipe e do contato.
+const META_PAGINA = 6000;
 
 for (const tema of ['light', 'dark'] as const) {
   test.describe(`tema ${tema}`, () => {
@@ -164,3 +165,59 @@ test('o link "Pular para o conteúdo" é o primeiro do teclado e leva ao conteú
   await page.keyboard.press('Enter');
   await expect(page.locator('main')).toBeFocused();
 });
+
+for (const largura of [1024, 1440]) {
+  test(`a ${largura} px, os dois cards da equipe têm a mesma altura`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+
+    const alturas = await page
+      .locator('#equipe app-card.pessoa')
+      .evaluateAll((cards) => cards.map((c) => Math.round(c.getBoundingClientRect().height)));
+    expect(alturas).toHaveLength(2);
+    expect(Math.abs(alturas[0] - alturas[1])).toBeLessThanOrEqual(1);
+  });
+}
+
+for (const tema of ['light', 'dark'] as const) {
+  for (const largura of [390, 1440]) {
+    test(`tema ${tema} a ${largura} px: o texto do topo tem contraste sobre a foto de fundo`, async ({
+      page,
+    }, info) => {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await abrirNoTema(page, '/', tema);
+      // A foto de fundo vem do CSS; a do Thiago só existe no tablet e no PC. Espera a rede parar.
+      await page.waitForLoadState('networkidle');
+
+      const medidas = await contrasteSobreFoto(page, page.locator('#topo'));
+      await info.attach(`contraste-topo-${tema}-${largura}`, {
+        body: JSON.stringify(medidas, null, 2),
+        contentType: 'application/json',
+      });
+      console.log(
+        `topo ${tema} ${largura}: ` + medidas.map((m) => `${m.texto}=${m.minimo}`).join(' | '),
+      );
+
+      expect(medidas.length).toBeGreaterThan(3);
+      for (const m of medidas) expect(m.minimo, m.texto).toBeGreaterThanOrEqual(m.exigido);
+    });
+  }
+}
+
+for (const [largura, minimo] of [
+  [390, 112],
+  [1280, 160],
+] as const) {
+  test(`a ${largura} px, as fotos da equipe têm pelo menos ${minimo} px de largura`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+
+    const larguras = await page
+      .locator('#equipe .pessoa__foto')
+      .evaluateAll((fotos) => fotos.map((f) => Math.round(f.getBoundingClientRect().width)));
+    expect(larguras).toHaveLength(2);
+    for (const l of larguras) expect(l).toBeGreaterThanOrEqual(minimo);
+  });
+}

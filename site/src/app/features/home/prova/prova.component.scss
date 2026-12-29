@@ -19,6 +19,16 @@
   display: grid;
   gap: var(--espaco-3);
   list-style: none;
+
+  // Cards da mesma linha com a mesma altura (pedido do usuário).
+  > li {
+    display: flex;
+  }
+
+  > li > app-card,
+  > app-card {
+    flex: 1;
+  }
 }
 
 .prova__cargo {
@@ -36,9 +46,10 @@ blockquote {
   align-items: flex-start;
   gap: var(--espaco-4);
 
+  // Fotos maiores (pedido do usuário): 112 px no celular, 160 px a partir de 768 px.
   &__foto {
     flex: 0 0 auto;
-    width: 5.5rem;
+    width: 7rem;
     height: auto;
     object-fit: cover;
     object-position: 50% 16%;
@@ -50,6 +61,26 @@ blockquote {
     font-size: var(--texto-pequeno);
     font-weight: 700;
     color: var(--cor-destaque-texto);
+  }
+
+  // Nome e, ao lado, o botão do WhatsApp da pessoa. Redondo, de 44 px, para não somar altura ao card.
+  &__whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--alvo-minimo);
+    margin-top: var(--espaco-1);
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    app-icone-whatsapp {
+      width: 1.25rem;
+      height: 1.25rem;
+      color: var(--cor-whatsapp);
+    }
   }
 
   &__formacao {
@@ -66,5 +97,23 @@ blockquote {
 @media (min-width: 768px) {
   .prova__grade {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// O número do WhatsApp fica no pé do card, na mesma altura nos dois cards da linha.
+.pessoa > div {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.pessoa__whatsapp {
+  margin-top: auto;
+  padding-top: var(--espaco-1);
+}
+
+@media (min-width: 768px) {
+  .pessoa__foto {
+    width: 10rem;
   }
 }

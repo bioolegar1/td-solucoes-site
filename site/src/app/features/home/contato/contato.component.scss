@@ -1,6 +1,6 @@
 .contato {
   display: grid;
-  gap: var(--espaco-5);
+  gap: var(--espaco-4);
 
   &__pontos {
     display: flex;
@@ -14,12 +14,26 @@
   }
 }
 
+.contato__whatsapp {
+  gap: var(--espaco-2);
+  margin-top: var(--espaco-3);
+  text-transform: none;
+  letter-spacing: 0;
+
+  app-icone-whatsapp {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
 .formulario {
   display: grid;
   gap: var(--espaco-3);
 
+  // Campos presos ao topo: o erro embaixo de um campo não empurra a caixa do vizinho.
   &__linha {
     display: grid;
+    align-items: start;
     gap: var(--espaco-3);
   }
 
@@ -52,6 +66,7 @@
 
 .campo {
   display: grid;
+  align-content: start;
   gap: var(--espaco-1);
 
   label {

@@ -92,3 +92,31 @@ test('cada controle tem área de toque de pelo menos 44 px de altura', async ({ 
   expect(alturas).toHaveLength(4);
   for (const h of alturas) expect(h).toBeGreaterThanOrEqual(44);
 });
+
+for (const largura of [1024, 1440]) {
+  test(`a ${largura} px, os dois cards do simulador têm a mesma altura`, async ({ page }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+
+    const alturas = await page
+      .locator('#simulador app-card')
+      .evaluateAll((cards) => cards.map((c) => Math.round(c.getBoundingClientRect().height)));
+    expect(alturas).toHaveLength(2);
+    expect(Math.abs(alturas[0] - alturas[1])).toBeLessThanOrEqual(1);
+  });
+}
+
+test('o resultado mostra o nível de organização com as duas barras, hoje e com a TD', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const barras = page.locator('#simulador .nivel__barra');
+
+  await expect(barras).toHaveCount(2);
+  const larguras = await page
+    .locator('#simulador .nivel__preenchimento')
+    .evaluateAll((els) => els.map((e) => (e as HTMLElement).style.width));
+  expect(larguras).toEqual(['55%', '94%']);
+  await expect(page.locator('#simulador .nivel')).toContainText('Hoje');
+  await expect(page.locator('#simulador .nivel')).toContainText('Com a TD');
+});

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { EMPRESA } from '../../conteudo/empresa';
 import { SeoService } from '../../core/seo.service';
 import { ContatoComponent } from './contato/contato.component';
+import { FaixaComponent } from './faixa/faixa.component';
 import { HeroComponent } from './hero/hero.component';
 import { ProblemaSolucaoComponent } from './problema-solucao/problema-solucao.component';
 import { ProvaComponent } from './prova/prova.component';
@@ -17,6 +18,7 @@ import { SimuladorComponent } from './simulador/simulador.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     HeroComponent,
+    FaixaComponent,
     ProblemaSolucaoComponent,
     ServicosResumoComponent,
     SimuladorComponent,
@@ -25,6 +27,8 @@ import { SimuladorComponent } from './simulador/simulador.component';
   ],
   template: `
     <section id="topo"><app-hero /></section>
+    <!-- Faixa do site antigo, de volta a pedido do usuário (29/12/2026). -->
+    <div class="faixa-secao"><app-faixa /></div>
     <section id="desafio" class="secao-home"><app-problema-solucao /></section>
     <section id="solucoes" class="secao-home secao-home--alt"><app-servicos-resumo /></section>
     <section id="simulador" class="secao-home"><app-simulador /></section>
@@ -35,8 +39,9 @@ import { SimuladorComponent } from './simulador/simulador.component';
     section[id] {
       scroll-margin-top: var(--espaco-8);
     }
+    /* No celular, 24 px de respiro: a página inicial precisa caber em 7 telas (meta O1). */
     .secao-home {
-      padding-block: var(--espaco-6);
+      padding-block: var(--espaco-5);
     }
     @media (min-width: 768px) {
       .secao-home {

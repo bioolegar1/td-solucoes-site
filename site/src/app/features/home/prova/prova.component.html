@@ -62,6 +62,16 @@
                 <li>{{ item }}</li>
               }
             </ul>
+            <!-- WhatsApp de cada pessoa, com o número à vista (pedido do usuário). O número vem da
+                 variável de ambiente, via scripts/gerar-contatos.mjs. -->
+            @if (whatsapp(pessoa.id, pessoa.primeiroNome); as contato) {
+              <a class="pessoa__whatsapp" [href]="contato.link" target="_blank" rel="noopener">
+                <app-icone-whatsapp />
+                <span class="so-leitor">Chamar {{ pessoa.primeiroNome }} no WhatsApp: </span>
+                {{ contato.numero }}
+                <span class="so-leitor"> (abre em nova aba)</span>
+              </a>
+            }
           </div>
         </app-card>
       </li>

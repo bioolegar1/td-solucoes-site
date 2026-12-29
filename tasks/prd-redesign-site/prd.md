@@ -17,6 +17,8 @@ mais páginas de serviço, política de privacidade, métricas e SEO técnico.
 ## Objetivos
 
 - **O1 — Página inicial curta:** no máximo **7 telas** a 390×844, ou seja, até 5.908 px de altura total, medidos no
+  **Decisão do usuário (29/12/2026):** a meta passa a 6.000 px a 390×844 (cerca de 7,1 telas), para caber o
+  WhatsApp visível de cada profissional da equipe e o botão de WhatsApp na seção de contato.
   navegador. Hoje são 13,4.
 - **O2 — Contato que funciona:** 100% das mensagens válidas do formulário chegam no e-mail da TD, provado por envio
   real em produção. O WhatsApp abre com o número correto mesmo sem JavaScript.

@@ -28,6 +28,7 @@ import {
 import { EMPRESA, PENDENTE } from '../../../conteudo/empresa';
 import { ContatoService, type ResultadoEnvio } from '../../../core/contato.service';
 import { CardComponent } from '../../../shared/card/card.component';
+import { IconeWhatsappComponent } from '../../../shared/icone-whatsapp.component';
 import { SectionHeaderComponent } from '../../../shared/section-header/section-header.component';
 import { whatsappUrl } from '../../../shared/whatsapp';
 
@@ -83,7 +84,13 @@ const ORDEM: readonly Campo[] = ['nome', 'empresa', 'email', 'telefone', 'mensag
 @Component({
   selector: 'app-contato',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, RouterLink, CardComponent, SectionHeaderComponent],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    CardComponent,
+    SectionHeaderComponent,
+    IconeWhatsappComponent,
+  ],
   templateUrl: './contato.component.html',
   styleUrl: './contato.component.scss',
 })
@@ -95,6 +102,7 @@ export class ContatoComponent {
   protected readonly assuntos = ASSUNTOS.map((valor) => ({ valor, rotulo: ROTULO_ASSUNTO[valor] }));
   protected readonly prazo = EMPRESA.prazoResposta === PENDENTE ? null : EMPRESA.prazoResposta;
   protected readonly whatsapp = whatsappUrl('contato');
+  protected readonly whatsappExibicao = EMPRESA.whatsappExibicao;
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
     nome: ['', [obrigatorio, minimo(LIMITES.nome.min), maximo(LIMITES.nome.max)]],

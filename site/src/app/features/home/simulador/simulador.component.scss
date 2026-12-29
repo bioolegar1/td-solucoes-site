@@ -2,7 +2,9 @@
   display: grid;
   gap: var(--espaco-3);
 
+  // Só a partir do tablet: no celular o controle já se explica, e a página precisa caber em 7 telas.
   &__dica {
+    display: none;
     margin: var(--espaco-1) 0 var(--espaco-3);
     font-size: var(--texto-pequeno);
     color: var(--cor-texto-suave);
@@ -52,8 +54,8 @@
   &__numeros {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--espaco-3);
-    margin: var(--espaco-4) 0;
+    gap: var(--espaco-2);
+    margin: var(--espaco-3) 0 var(--espaco-2);
 
     dt {
       font-size: var(--texto-pequeno);
@@ -64,6 +66,7 @@
       font-family: var(--fonte-titulo);
       font-size: var(--texto-medio);
       font-weight: 800;
+      color: var(--cor-destaque-texto);
     }
   }
 
@@ -113,9 +116,87 @@
   }
 }
 
+// Os dois cards com a mesma altura (pedido do usuário); no da direita, o botão e a nota descem
+// para o pé do card.
 @media (min-width: 768px) {
   .simulador {
     grid-template-columns: 1fr 1fr;
-    align-items: start;
+    align-items: stretch;
+  }
+
+  .simulador__dica {
+    display: block;
+  }
+
+  .simulador__resultado {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .simulador__cta {
+    margin-top: auto;
+  }
+}
+
+// Bloco da economia, em destaque (`original/index.html:303-306`).
+.economia {
+  padding: var(--espaco-3) var(--espaco-4);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background: color-mix(in srgb, var(--cor-destaque) 12%, var(--cor-superficie));
+}
+
+// Quadrinhos e nível de organização (`original/index.html:307-314`).
+.quadro {
+  padding: var(--espaco-2) var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-medio);
+  background: var(--cor-fundo-alt);
+}
+
+.nivel {
+  margin-bottom: var(--espaco-3);
+
+  &__titulo {
+    margin-bottom: var(--espaco-1);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  &__linhas {
+    display: grid;
+    gap: var(--espaco-1);
+  }
+
+  &__linha {
+    display: grid;
+    grid-template-columns: 5rem 1fr 3rem;
+    align-items: center;
+    gap: var(--espaco-2);
+    font-size: var(--texto-pequeno);
+  }
+
+  &__barra {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--cor-borda);
+  }
+
+  &__preenchimento {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cor-borda-forte);
+    transition: width var(--duracao-media) var(--curva-padrao);
+
+    &--td {
+      background: var(--cor-destaque);
+    }
+  }
+
+  &__valor {
+    font-weight: 800;
+    text-align: right;
   }
 }

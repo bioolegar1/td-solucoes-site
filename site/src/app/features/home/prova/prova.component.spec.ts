@@ -47,3 +47,41 @@ describe('ProvaComponent', () => {
     }
   });
 });
+
+describe('ProvaComponent: WhatsApp de cada profissional', () => {
+  function montarCom(contatos: Record<string, string>): HTMLElement {
+    const fixture = TestBed.createComponent(ProvaComponent);
+    fixture.componentRef.setInput('clientes', []);
+    fixture.componentRef.setInput('depoimentos', []);
+    fixture.componentRef.setInput('contatos', contatos);
+    fixture.detectChanges();
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it('com o número configurado, o card mostra o número da pessoa como link para o WhatsApp dela', () => {
+    const el = montarCom({ thiago: '5567900000001', daniela: '556733334444' });
+    const links = el.querySelectorAll<HTMLAnchorElement>('.pessoa a[href*="wa.me"]');
+    expect(links).toHaveLength(2);
+    expect(links[1].textContent).toContain('(67) 3333-4444');
+    expect(new URL(links[1].href).pathname).toBe('/556733334444');
+    const link = el.querySelector<HTMLAnchorElement>('.pessoa a[href*="wa.me"]')!;
+
+    expect(link.textContent).toContain('Chamar Thiago no WhatsApp');
+    expect(link.target).toBe('_blank');
+    expect(link.rel).toContain('noopener');
+    const url = new URL(link.href);
+    expect(url.pathname).toBe('/5567900000001');
+    expect(url.searchParams.get('text')).toBe(
+      'Olá, Thiago! Vim pelo site da TD Soluções Logísticas e gostaria de conversar.',
+    );
+    // O número aparece no card, formatado (pedido do usuário), e cada pessoa mostra o seu.
+    expect(link.textContent).toContain('(67) 90000-0001');
+  });
+
+  it('sem número configurado, a pessoa fica sem o botão', () => {
+    const el = montarCom({ thiago: '5567900000001' });
+
+    expect(el.querySelectorAll('.pessoa a[href*="wa.me"]')).toHaveLength(1);
+    expect(montarCom({}).querySelectorAll('.pessoa a[href*="wa.me"]')).toHaveLength(0);
+  });
+});

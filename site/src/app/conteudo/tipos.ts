@@ -21,7 +21,10 @@ export interface Dor {
 }
 
 export interface Pessoa {
+  /** Chave do WhatsApp em `contatos-equipe.gerado.ts`. */
+  id: string;
   nome: string;
+  primeiroNome: string;
   cargo: string;
   formacao: readonly string[];
   foto: { src: string; largura: number; altura: number };

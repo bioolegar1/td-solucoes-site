@@ -174,3 +174,35 @@ test('no navegador, decorridoMs conta desde que a seção apareceu (ramo do Inte
   expect(decorridoMs).toBeGreaterThanOrEqual(3_000);
   expect(decorridoMs).toBeLessThan(60_000);
 });
+
+test('ao lado do formulário, o WhatsApp da TD aparece com o número, para quem prefere chamar direto', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const link = page.locator('#contato .contato__intro').getByRole('link', { name: /WhatsApp/ });
+
+  await expect(link).toBeVisible();
+  await expect(link).toContainText('(67) 99203-9037');
+  await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\/5567992039037\?text=/);
+  await expect(link).toHaveAttribute('target', '_blank');
+  expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+});
+
+for (const largura of [1024, 1440]) {
+  test(`a ${largura} px, com erro num campo, as caixas da mesma linha continuam alinhadas`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+    // Só o nome vazio: o erro aparece embaixo dele e não embaixo da empresa.
+    await page.locator('#contato-email').fill('ana@exemplo.com');
+    await page.locator('#contato-mensagem').fill('Mensagem com mais de dez letras.');
+    await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+    await expect(page.locator('#contato-nome-erro')).toBeVisible();
+
+    const topo = (id: string) =>
+      page.locator(`#${id}`).evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    expect(await topo('contato-empresa')).toBe(await topo('contato-nome'));
+    expect(await topo('contato-telefone')).toBe(await topo('contato-email'));
+  });
+}

@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build && node scripts/pos-build.mjs",
+    "start": "node scripts/gerar-contatos.mjs && ng serve",
+    "build": "node scripts/gerar-contatos.mjs && ng build && node scripts/pos-build.mjs",
     "serve:local": "node scripts/servidor-local.mjs",
-    "test": "ng test",
+    "test": "node scripts/gerar-contatos.mjs && ng test",
     "test:api": "vitest run --config vitest.api.config.ts",
     "e2e": "playwright test",
     "format": "prettier --write src api e2e scripts playwright.config.ts vitest.api.config.ts",

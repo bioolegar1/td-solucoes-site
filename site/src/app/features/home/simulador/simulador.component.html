@@ -52,7 +52,9 @@
     </app-card>
 
     <app-card variante="destaque" class="simulador__resultado">
-      <div>
+      <!-- Organização do original (original/index.html:727-737): economia em destaque, dois
+           quadrinhos e o nível de organização em barras. -->
+      <div class="economia">
         <p class="simulador__legenda">Economia mensal estimada</p>
         <p class="simulador__economia">
           {{ brl(resultado().ecoMin) }} – {{ brl(resultado().ecoMax) }}
@@ -63,23 +65,38 @@
       </div>
 
       <dl class="simulador__numeros">
-        <div>
+        <div class="quadro">
           <dt>Horas/mês recuperadas</dt>
           <dd class="simulador__horas">{{ resultado().horasRecuperadas }}h</dd>
         </div>
-        <div>
+        <div class="quadro">
           <dt>Menos retrabalho/erros</dt>
           <dd class="simulador__erros">até {{ resultado().reducaoErros }}%</dd>
         </div>
-        <div>
-          <dt>Organização hoje</dt>
-          <dd>{{ resultado().orgHoje }}%</dd>
-        </div>
-        <div>
-          <dt>Organização com a TD</dt>
-          <dd>{{ resultado().orgTd }}%</dd>
-        </div>
       </dl>
+
+      <div class="nivel quadro">
+        <p class="nivel__titulo">Nível de organização</p>
+        <dl class="nivel__linhas">
+          <div class="nivel__linha">
+            <dt>Hoje</dt>
+            <dd class="nivel__barra" aria-hidden="true">
+              <span class="nivel__preenchimento" [style.width.%]="resultado().orgHoje"></span>
+            </dd>
+            <dd class="nivel__valor">{{ resultado().orgHoje }}%</dd>
+          </div>
+          <div class="nivel__linha">
+            <dt>Com a TD</dt>
+            <dd class="nivel__barra" aria-hidden="true">
+              <span
+                class="nivel__preenchimento nivel__preenchimento--td"
+                [style.width.%]="resultado().orgTd"
+              ></span>
+            </dd>
+            <dd class="nivel__valor">{{ resultado().orgTd }}%</dd>
+          </div>
+        </dl>
+      </div>
 
       <a
         class="botao botao--whatsapp simulador__cta"

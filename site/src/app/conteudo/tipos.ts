@@ -10,6 +10,8 @@ export interface Servico {
   itens: readonly string[];
   /** Passos de "como funciona" na página do serviço (RF7.2). */
   comoFunciona: readonly string[];
+  /** Foto do site antigo na abertura da página do serviço (em `public/img/`). */
+  foto: string;
   seo: SeoInfo & { titulo: string };
 }
 

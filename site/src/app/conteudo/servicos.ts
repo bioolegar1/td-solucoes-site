@@ -6,6 +6,7 @@ import { Servico } from './tipos';
 export const SERVICOS: readonly Servico[] = [
   {
     slug: 'gestao-logistica-operacional',
+    foto: 'log-highway.jpg',
     titulo: 'Gestão Logística & Operacional',
     itens: [
       'Agendamento de coletas e entregas',
@@ -26,6 +27,7 @@ export const SERVICOS: readonly Servico[] = [
   },
   {
     slug: 'gestao-administrativa-financeira',
+    foto: 'log-warehouse.jpg',
     titulo: 'Gestão Administrativa & Financeira',
     itens: [
       'Controle de despesas operacionais',
@@ -44,6 +46,7 @@ export const SERVICOS: readonly Servico[] = [
   },
   {
     slug: 'gestao-documental',
+    foto: 'log-truck-tall.jpg',
     titulo: 'Gestão Documental',
     itens: [
       'Emissão e conferência de CT-e e MDF-e',
@@ -63,6 +66,7 @@ export const SERVICOS: readonly Servico[] = [
   },
   {
     slug: 'treinamentos-capacitacao',
+    foto: 'log-driver.jpg',
     titulo: 'Treinamentos & Capacitação',
     itens: [
       'Capacitação de motoristas e equipe operacional',

@@ -1,9 +1,10 @@
 @if (pagina(); as p) {
-  <div class="envoltorio pagina servico">
+  <app-cabeca-foto [foto]="p.servico.foto">
     <app-voltar-link rotulo="Voltar para as soluções" ancora="solucoes" />
     <p class="servico__rotulo">Serviço</p>
     <h1 class="servico__titulo">{{ p.servico.titulo }}</h1>
-
+  </app-cabeca-foto>
+  <div class="envoltorio pagina servico">
     @if (p.dor; as dor) {
       <section class="servico__bloco">
         <app-section-header rotulo="O problema" [titulo]="dor.titulo" [subtitulo]="dor.texto" />

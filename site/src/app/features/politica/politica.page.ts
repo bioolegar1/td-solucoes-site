@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { EMPRESA } from '../../conteudo/empresa';
 import { SeoService } from '../../core/seo.service';
+import { CabecaFotoComponent } from '../../shared/cabeca-foto.component';
 import { CardComponent } from '../../shared/card/card.component';
 import { SectionHeaderComponent } from '../../shared/section-header/section-header.component';
 import { VoltarLinkComponent } from '../../shared/voltar-link.component';
@@ -13,10 +14,10 @@ import { VoltarLinkComponent } from '../../shared/voltar-link.component';
 @Component({
   selector: 'app-politica-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CardComponent, SectionHeaderComponent, VoltarLinkComponent],
+  imports: [CardComponent, SectionHeaderComponent, VoltarLinkComponent, CabecaFotoComponent],
   templateUrl: './politica.page.html',
   styles: `
-    .politica section {
+    .politica section + section {
       margin-top: var(--espaco-6);
     }
     .politica p + p {

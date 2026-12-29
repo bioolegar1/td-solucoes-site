@@ -7,10 +7,16 @@
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--cor-destaque-texto);
+    // Etiqueta com fundo próprio: sobre as fotos mais claras (galpão, motorista), o dourado solto
+    // perdia contraste no tema claro.
+    display: inline-block;
+    padding: var(--espaco-1) var(--espaco-3);
+    border-radius: var(--raio-pequeno);
+    background: var(--cor-superficie);
   }
 
   &__titulo {
-    margin-bottom: var(--espaco-6);
+    margin-bottom: 0;
   }
 
   &__bloco {

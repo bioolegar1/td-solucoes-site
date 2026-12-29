@@ -6,6 +6,7 @@ import {
   textosMenoresQue14,
   violacoesGraves,
 } from './apoio/medidas';
+import { contrasteSobreFoto } from './apoio/contraste-sobre-foto';
 
 const SLUGS = [
   'gestao-logistica-operacional',
@@ -127,3 +128,46 @@ test('na política, o link "Voltar para o início" aparece no alto e leva à pá
   await voltar.click();
   await expect(page).toHaveURL(/\/$/);
 });
+
+// Pedido do usuário (29/12/2026): as subpáginas ficavam vazias; cada uma ganha uma foto do site antigo
+// na abertura, com o texto legível por cima (contraste medido pixel a pixel).
+const FOTOS: [string, string][] = [
+  ['/servicos/gestao-logistica-operacional', 'log-highway.jpg'],
+  ['/servicos/gestao-administrativa-financeira', 'log-warehouse.jpg'],
+  ['/servicos/gestao-documental', 'log-truck-tall.jpg'],
+  ['/servicos/treinamentos-capacitacao', 'log-driver.jpg'],
+  ['/politica-de-privacidade', 'log-truck-tall.jpg'],
+];
+
+for (const [caminho, foto] of FOTOS) {
+  test(`${caminho} abre com a foto ${foto}`, async ({ page }) => {
+    await page.goto(caminho);
+
+    const fundo = await page
+      .locator('.cabeca-foto')
+      .evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
+    expect(fundo).toContain(foto);
+  });
+}
+
+for (const tema of ['light', 'dark'] as const) {
+  for (const largura of [390, 1440]) {
+    for (const [caminho] of FOTOS) {
+      test(`${caminho}, tema ${tema}, ${largura} px: texto da abertura com contraste sobre a foto`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: largura, height: 900 });
+        await abrirNoTema(page, caminho, tema);
+        await page.waitForLoadState('networkidle');
+
+        const medidas = await contrasteSobreFoto(
+          page,
+          page.locator('.cabeca-foto'),
+          '.cabeca-foto',
+        );
+        expect(medidas.length).toBeGreaterThan(0);
+        for (const m of medidas) expect(m.minimo, `${m.texto}`).toBeGreaterThanOrEqual(m.exigido);
+      });
+    }
+  }
+}

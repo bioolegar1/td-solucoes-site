@@ -189,7 +189,7 @@ for (const tema of ['light', 'dark'] as const) {
       // A foto de fundo vem do CSS; a do Thiago só existe no tablet e no PC. Espera a rede parar.
       await page.waitForLoadState('networkidle');
 
-      const medidas = await contrasteSobreFoto(page, page.locator('#topo'));
+      const medidas = await contrasteSobreFoto(page, page.locator('#topo'), '#topo');
       await info.attach(`contraste-topo-${tema}-${largura}`, {
         body: JSON.stringify(medidas, null, 2),
         contentType: 'application/json',

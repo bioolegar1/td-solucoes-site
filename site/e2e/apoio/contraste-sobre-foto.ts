@@ -11,7 +11,11 @@ export interface MedidaSobreFoto {
  * linha de texto, pega o pior contraste entre a cor do texto e todos os pixels atrás dela. O axe não
  * mede texto sobre imagem; esta medida cobre o caso.
  */
-export async function contrasteSobreFoto(page: Page, area: Locator): Promise<MedidaSobreFoto[]> {
+export async function contrasteSobreFoto(
+  page: Page,
+  area: Locator,
+  seletorArea: string,
+): Promise<MedidaSobreFoto[]> {
   // Textos com fundo próprio (botões e o selo da foto) ficam de fora: o fundo deles é opaco.
   const alvos = await area.evaluate((raiz) => {
     const lista: { texto: string; cor: string; grande: boolean; caixas: DOMRect[] }[] = [];
@@ -19,7 +23,7 @@ export async function contrasteSobreFoto(page: Page, area: Locator): Promise<Med
     for (let no = percurso.nextNode(); no; no = percurso.nextNode()) {
       const texto = no.textContent!.trim();
       const pai = no.parentElement!;
-      if (!texto || pai.closest('.botao, .foto, .so-leitor')) continue;
+      if (!texto || pai.closest('.botao, .foto, .so-leitor, app-voltar-link')) continue;
       const estilo = getComputedStyle(pai);
       const px = parseFloat(estilo.fontSize);
       const negrito = Number(estilo.fontWeight) >= 700;
@@ -39,7 +43,7 @@ export async function contrasteSobreFoto(page: Page, area: Locator): Promise<Med
   });
 
   await page.addStyleTag({
-    content: '#topo * { color: transparent !important; text-shadow: none !important; }',
+    content: `${seletorArea} * { color: transparent !important; text-shadow: none !important; }`,
   });
   const png = (await page.screenshot({ animations: 'disabled' })).toString('base64');
 

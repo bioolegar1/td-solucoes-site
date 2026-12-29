@@ -5,6 +5,7 @@ import { DORES } from '../../conteudo/dores';
 import { servicoPorSlug } from '../../conteudo/servicos';
 import type { Dor, Servico } from '../../conteudo/tipos';
 import { SeoService } from '../../core/seo.service';
+import { CabecaFotoComponent } from '../../shared/cabeca-foto.component';
 import { CardComponent } from '../../shared/card/card.component';
 import { SectionHeaderComponent } from '../../shared/section-header/section-header.component';
 import { VoltarLinkComponent } from '../../shared/voltar-link.component';
@@ -30,6 +31,7 @@ interface Pagina {
     SectionHeaderComponent,
     NaoEncontradaPage,
     VoltarLinkComponent,
+    CabecaFotoComponent,
   ],
   templateUrl: './servico.page.html',
   styleUrl: './servico.page.scss',

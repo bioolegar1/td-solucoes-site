@@ -18,7 +18,7 @@ aparece como alternativa. Atende RF2.4, RF2.5 e RF8.2.
 - Erro mostrado junto do campo, ligado por `aria-describedby` e anunciado ao enviar. Com vários erros, o foco vai para o
   primeiro campo com erro.
 - Campo armadilha `website` escondido de pessoas e de leitores de tela (`tabindex="-1"`, `aria-hidden`,
-  `autocomplete="off"`). `iniciadoEm` é gravado quando a seção aparece.
+  `autocomplete="off"`). A hora em que a seção aparece é guardada no navegador, e o envio manda `decorridoMs` (tempo decorrido em ms), como no schema da 6.0.
 - `ContatoService` como na techspec. O botão fica bloqueado e mostra "Enviando…" durante o envio.
 - Mensagem de resultado em `role="status"` / `aria-live="polite"`. Em `limite` e `erro`, link do WhatsApp com
   `whatsappUrl('contato')`.

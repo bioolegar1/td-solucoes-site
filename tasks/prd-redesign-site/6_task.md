@@ -43,13 +43,13 @@ Esta tarefa troca o stub da 1.0 pela função real. A função:
 
 ## Subtarefas
 
-- [ ] 6.1 Escrever o schema e os testes do schema.
-- [ ] 6.2 Escrever `enviarContato` com a fábrica do cliente e os testes com o Resend falso.
-- [ ] 6.3 Escrever o handler com as proteções e os testes de cada código de resposta.
+- [x] 6.1 Escrever o schema e os testes do schema.
+- [x] 6.2 Escrever `enviarContato` com a fábrica do cliente e os testes com o Resend falso.
+- [x] 6.3 Escrever o handler com as proteções e os testes de cada código de resposta.
 - [ ] 6.4 Configurar as variáveis de ambiente na Vercel (prévia) e fazer um envio real pelo `vercel dev` ou pela
   prévia, para um e-mail de teste do usuário. Isso depende da conta Resend; se ela ainda não existir, registrar como
   pendente no relatório.
-- [ ] 6.5 Escrever o relatório `6_task_relatorio.md`.
+- [x] 6.5 Escrever o relatório `6_task_relatorio.md`.
 
 ## Detalhes de Implementação
 

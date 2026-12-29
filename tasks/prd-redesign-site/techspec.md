@@ -112,7 +112,7 @@ export interface ContatoRequest {
   nome: string; empresa?: string; email: string; telefone?: string;
   assunto: Assunto; mensagem: string;
   website: string;      // campo armadilha (honeypot), deve vir vazio
-  iniciadoEm: number;   // epoch ms de quando o formulário apareceu
+  decorridoMs: number;  // ms entre o formulário aparecer e o envio, medido no navegador
 }
 export type ResultadoEnvio = 'enviado' | 'invalido' | 'limite' | 'erro';
 
@@ -167,7 +167,7 @@ O handler `POST` da função, no formato Web padrão documentado pela Vercel (`e
 2. Recusa `Content-Type` diferente de JSON com 415.
 3. Recusa corpo maior que 10 KB com 413.
 4. Valida o corpo com o schema; se falhar, devolve 400 com a lista de campos.
-5. Armadilha: com `website` preenchido ou `Date.now() - iniciadoEm < 3000`, devolve 200 falso e não envia.
+5. Armadilha: com `website` preenchido ou `decorridoMs < 3000`, devolve 200 falso e não envia.
 6. Chama `enviarContato()` e traduz o resultado em 200, 429 ou 502.
 
 Os demais métodos recebem 405, que é a resposta padrão da Vercel quando só `POST` é exportado.
@@ -204,7 +204,7 @@ Em TypeScript, o schema **zod** 4 (`api/_lib/contato.schema.ts`) define as regra
 - `assunto`: enum das 6 opções.
 - `mensagem`: de 10 a 3.000 caracteres.
 - `website`: string.
-- `iniciadoEm`: número.
+- `decorridoMs`: número inteiro ≥ 0 (decisão da revisão da 6.0: duração, e não hora, para o relógio do visitante não interferir).
 
 Todas as strings passam por `trim`. O tipo `ContatoRequest` do frontend é gerado do schema (`z.infer`) e importado
 pelos dois lados, para não divergir.
@@ -228,7 +228,7 @@ pelos dois lados, para não divergir.
 // Request
 { "nome": "string 2-100", "empresa": "string ≤120 (opcional)", "email": "email ≤254",
   "telefone": "string ≤30 (opcional)", "assunto": "diagnostico|logistica|administrativa|documental|treinamento|outro",
-  "mensagem": "string 10-3000", "website": "string vazia", "iniciadoEm": "number (epoch ms)" }
+  "mensagem": "string 10-3000", "website": "string vazia", "decorridoMs": "number (ms)" }
 
 // Response 200
 { "ok": true }

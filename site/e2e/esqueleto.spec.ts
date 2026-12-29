@@ -16,8 +16,9 @@ test('o HTML servido já vem pré-renderizado, sem depender de JavaScript', asyn
 });
 
 test('o site e a função respondem juntos no mesmo servidor', async ({ request }) => {
+  // Sem cabeçalho Origin, a função real (6.0) recusa com 403: a resposta em JSON prova que ela rodou.
   const resposta = await request.post('/api/contato', { data: {} });
 
-  expect(resposta.status()).toBe(200);
-  expect(await resposta.json()).toEqual({ ok: true });
+  expect(resposta.status()).toBe(403);
+  expect(await resposta.json()).toEqual({ erro: 'origem' });
 });

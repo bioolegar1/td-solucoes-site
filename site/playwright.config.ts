@@ -16,7 +16,8 @@ export default defineConfig({
   webServer: {
     // Gera o build antes de servir, para o E2E nunca testar um `dist/` velho.
     command: 'npx ng build && node scripts/servidor-local.mjs',
-    env: { PORTA: String(PORTA) },
+    // Sem `RESEND_API_KEY`: nenhum teste envia e-mail de verdade. O formulário (7.0) usa uma API falsa.
+    env: { PORTA: String(PORTA), ORIGENS_PERMITIDAS: `http://127.0.0.1:${PORTA}` },
     url: `http://127.0.0.1:${PORTA}`,
     reuseExistingServer: false,
   },

@@ -8,12 +8,11 @@
   box-shadow: var(--sombra-card);
 }
 
-// Destaque: borda e filete superior no dourado da marca. Não muda o fundo, para o texto
-// manter o contraste medido sobre `--cor-superficie`. A borda é o que distingue a variante,
-// então usa o token com 3:1 medido nos dois temas.
+// Destaque: só o contorno no dourado da marca, de 1 px. É o único destaque da página (o resultado
+// do simulador), como pede a skill ui-ux-pro-max para serviço B2B (um só acento). A borda usa o token
+// com 3:1 medido nos dois temas.
 :host(.card--destaque) {
   border-color: var(--cor-borda-destaque);
-  border-top-width: 4px;
 }
 
 @media (min-width: 768px) {

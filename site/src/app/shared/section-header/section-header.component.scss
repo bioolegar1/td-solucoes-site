@@ -39,3 +39,12 @@
   font-size: var(--texto-medio);
   color: var(--cor-texto-suave);
 }
+
+// Sobre foto (seção com imagem ao fundo): o rótulo vira etiqueta com fundo de superfície. Solto, o
+// dourado ficava abaixo de 4,5:1 sobre as fotos claras do tema claro.
+:host(.secao--etiqueta) .secao__rotulo {
+  display: inline-flex;
+  padding: var(--espaco-1) var(--espaco-3);
+  border-radius: var(--raio-pequeno);
+  background: var(--cor-superficie);
+}

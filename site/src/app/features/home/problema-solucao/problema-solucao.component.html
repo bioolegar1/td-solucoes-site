@@ -9,11 +9,22 @@
   <ul class="dores" role="list">
     @for (dor of dores; track dor.titulo) {
       <li>
-        <app-card>
-          <h3 class="dores__titulo">{{ dor.titulo }}</h3>
-          <p>{{ dor.texto }}</p>
-          <p class="dores__frente">
-            <span class="so-leitor">Frente que resolve: </span>{{ dor.frente }}
+        <app-card class="dor">
+          <div class="dor__cabeca">
+            <span class="dor__icone" aria-hidden="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                @for (d of icones[dor.icone]; track d) {
+                  <path [attr.d]="d" />
+                }
+              </svg>
+            </span>
+            <h3 class="dor__titulo">{{ dor.titulo }}</h3>
+          </div>
+          <p class="dor__texto">{{ dor.texto }}</p>
+          <p class="dor__frente">
+            <a class="dor__link" [routerLink]="['/servicos', dor.servico]"
+              ><span class="so-leitor">Como a TD resolve: </span>{{ dor.frente }}</a
+            >
           </p>
         </app-card>
       </li>

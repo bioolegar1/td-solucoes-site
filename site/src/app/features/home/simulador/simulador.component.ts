@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { CardComponent } from '../../../shared/card/card.component';
+import { IconeWhatsappComponent } from '../../../shared/icone-whatsapp.component';
 import { SectionHeaderComponent } from '../../../shared/section-header/section-header.component';
 import { whatsappUrl } from '../../../shared/whatsapp';
 import {
@@ -33,7 +34,7 @@ interface Controle {
 @Component({
   selector: 'app-simulador',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CardComponent, SectionHeaderComponent],
+  imports: [CardComponent, SectionHeaderComponent, IconeWhatsappComponent],
   templateUrl: './simulador.component.html',
   styleUrl: './simulador.component.scss',
 })

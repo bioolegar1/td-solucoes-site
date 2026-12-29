@@ -151,7 +151,8 @@
   padding: var(--espaco-2) var(--espaco-3);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio-medio);
-  background: var(--cor-fundo-alt);
+  // Cinza do site antigo (`original/index.html:353`), e não o bege do fundo alternativo.
+  background: var(--cor-quadro);
 }
 
 .nivel {
@@ -198,5 +199,157 @@
   &__valor {
     font-weight: 800;
     text-align: right;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Estética do simulador do site antigo (`original/index.html:283-322`, pedido do usuário com o print
+// de referência): faixas com controle redondo dourado, botões suaves, economia em Anton num bloco com
+// leve tom dourado, legendas em maiúsculas pequenas e barras em degradê.
+
+// Itens do grid e a faixa podem encolher: com `appearance: none`, a faixa ganhava largura mínima própria
+// e alargava o card a 392 px (rolagem lateral a 320 e 390 px).
+.simulador > * {
+  min-width: 0;
+}
+
+.campo__faixa {
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--cor-borda);
+  }
+
+  &::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--cor-borda);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    margin-top: -8px;
+    border: 3px solid var(--cor-superficie);
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--cor-superficie);
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+    border-radius: var(--raio-pequeno);
+  }
+}
+
+.simulador__org button {
+  border-color: var(--cor-borda);
+  background: var(--cor-fundo-alt);
+  color: var(--cor-texto-suave);
+
+  &[aria-pressed='true'] {
+    background: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: var(--cor-sobre-destaque);
+  }
+}
+
+.economia {
+  padding: var(--espaco-4) var(--espaco-5);
+  border: 1px solid var(--cor-borda);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--cor-destaque) 22%, var(--cor-superficie)),
+    color-mix(in srgb, var(--cor-destaque) 6%, var(--cor-superficie))
+  );
+}
+
+.simulador__legenda,
+.simulador__numeros dt,
+.nivel__titulo {
+  font-size: var(--texto-pequeno);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.simulador__legenda {
+  color: var(--cor-destaque-texto);
+}
+
+.simulador__numeros dt,
+.nivel__titulo {
+  color: var(--cor-texto-suave);
+}
+
+.simulador__economia {
+  margin: var(--espaco-1) 0;
+  font-family: var(--fonte-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+}
+
+.simulador__numeros dd {
+  font-size: var(--texto-grande);
+}
+
+.nivel__preenchimento {
+  // Hoje: do vermelho do formulário antigo ao dourado. Com a TD: do dourado escuro ao dourado claro.
+  background: linear-gradient(90deg, #e0564a, var(--cor-destaque));
+
+  &--td {
+    background: linear-gradient(90deg, #cf9400, var(--cor-destaque));
+  }
+}
+
+.simulador__cta {
+  gap: var(--espaco-2);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--cor-whatsapp) 60%, transparent);
+
+  app-icone-whatsapp {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+.simulador__nota {
+  text-align: center;
+}
+
+// Telas estreitas (320 px): a legenda dos quadrinhos quebra em vez de alargar o card, e o botão
+// cabe em 2 linhas mesmo com o ícone.
+.simulador__numeros > * {
+  min-width: 0;
+}
+
+.simulador__numeros dt {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 399px) {
+  .simulador__numeros dt {
+    letter-spacing: 0.02em;
+  }
+
+  .simulador__cta {
+    padding-inline: var(--espaco-3);
+    letter-spacing: 0.02em;
   }
 }

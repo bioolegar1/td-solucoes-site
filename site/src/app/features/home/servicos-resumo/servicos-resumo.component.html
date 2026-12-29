@@ -1,6 +1,7 @@
 <div class="envoltorio">
   <app-section-header
     [numerada]="true"
+    [etiqueta]="true"
     rotulo="Nossas soluções"
     titulo="A TD organiza sua operação de ponta a ponta"
     subtitulo="Soluções em logística e gestão operacional, com uma equipe experiente e comprometida com o crescimento da sua empresa."
@@ -9,7 +10,7 @@
   <ul class="servicos" role="list">
     @for (servico of servicos; track servico.slug) {
       <li>
-        <app-card variante="destaque">
+        <app-card>
           <h3>
             <a class="servicos__link" [routerLink]="['/servicos', servico.slug]">{{
               servico.titulo

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LogoComponent } from '../../../shared/logo.component';
 import { whatsappUrl } from '../../../shared/whatsapp';
 
 /**
@@ -10,7 +11,7 @@ import { whatsappUrl } from '../../../shared/whatsapp';
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [RouterLink, LogoComponent],
   templateUrl: './hero.component.html',
   styleUrl: './hero.component.scss',
 })

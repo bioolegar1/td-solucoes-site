@@ -20,6 +20,8 @@ export interface Dor {
   texto: string;
   /** Slug da frente que resolve a dor. */
   servico: string;
+  /** Ícone do card (traço fino, decorativo). */
+  icone: 'retrabalho' | 'controle' | 'documento' | 'custo';
 }
 
 export interface Pessoa {

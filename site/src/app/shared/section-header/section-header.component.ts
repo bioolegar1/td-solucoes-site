@@ -10,6 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   host: {
     class: 'secao',
     '[class.secao--numerada]': 'numerada()',
+    '[class.secao--etiqueta]': 'etiqueta()',
   },
   templateUrl: './section-header.component.html',
   styleUrl: './section-header.component.scss',
@@ -19,4 +20,6 @@ export class SectionHeaderComponent {
   readonly titulo = input.required<string>();
   readonly subtitulo = input<string>();
   readonly numerada = input(false);
+  /** Sobre foto: o rótulo ganha fundo próprio, para manter o contraste do dourado. */
+  readonly etiqueta = input(false);
 }

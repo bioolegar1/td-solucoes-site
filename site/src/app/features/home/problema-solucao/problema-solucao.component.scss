@@ -1,35 +1,82 @@
+// Cards do Desafio, refeitos com a skill ui-ux-pro-max (serviço B2B: Minimalism & Swiss, um só
+// acento): ícone de traço ao lado do título, texto e, no pé, a frente que resolve, como link.
 .dores {
   display: grid;
   gap: var(--espaco-3);
   list-style: none;
 
-  app-card {
-    height: 100%;
+  > li {
+    display: flex;
   }
+}
 
-  &__titulo {
-    margin-bottom: var(--espaco-2);
-  }
+.dor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espaco-2);
 
-  // Liga a dor à frente da TD: é a "solução" da seção.
-  &__frente {
+  &__cabeca {
     display: flex;
     align-items: center;
-    gap: var(--espaco-2);
-    margin-top: var(--espaco-3);
-    font-size: var(--texto-pequeno);
-    font-weight: 700;
+    gap: var(--espaco-3);
+  }
+
+  &__icone {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--raio-medio);
+    background: var(--cor-fundo-alt);
     color: var(--cor-destaque-texto);
 
-    // Seta decorativa: o texto alternativo vazio a esconde do leitor de tela.
-    &::before {
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__texto {
+    color: var(--cor-texto-suave);
+  }
+
+  // Pé do card: linha fina e preso embaixo, para alinhar entre os cards da mesma linha.
+  &__frente {
+    margin-top: auto;
+    border-top: 1px solid var(--cor-borda);
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    min-height: var(--alvo-minimo);
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    color: var(--cor-texto);
+    text-decoration: none;
+
+    &::after {
       content: '→' / '';
+      color: var(--cor-destaque-texto);
+    }
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
   }
 }
 
-// Duas colunas já no celular comum: em coluna única as 4 dores ocupavam quase uma tela inteira.
-@media (min-width: 360px) {
+@media (min-width: 640px) {
   .dores {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -38,5 +85,11 @@
 @media (min-width: 1024px) {
   .dores {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  // No desktop o ícone fica em cima do título.
+  .dor__cabeca {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

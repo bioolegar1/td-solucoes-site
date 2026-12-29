@@ -20,9 +20,13 @@
   // Erro: o vermelho do formulário antigo (`original/index.html:373`, rgb(224, 86, 74)) dá 3,75:1 no
   // branco; este tom mais escuro do mesmo vermelho dá 6,66:1.
   --cor-erro: #a8322a;
+  // Quadrinhos do simulador: cinza de `original/index.html:353` e `:359`.
+  --cor-quadro: #f4f6f9;
   // Cobertura da foto de fundo do topo: atrás do texto e no lado oposto (pedido do usuário: mais foto).
   --cobertura-topo-texto: 90%;
   --cobertura-topo-lado: 55%;
+  // Seções com foto clara atrás de texto pequeno dourado (galpão, em "Nossas soluções").
+  --cobertura-secao: 94%;
   --cor-whatsapp: #25d366;
   // Texto branco sobre o verde dá 1,98:1; o azul-marinho dá 9,42:1.
   --cor-sobre-whatsapp: #061227;
@@ -45,8 +49,11 @@
   --cor-foco: #ffd45e;
   // Texto de erro do formulário antigo no escuro (`original/index.html:373`).
   --cor-erro: #ffb3ab;
+  // Branco a 4% sobre a superfície, como `rgba(255,255,255,.04)` de `original/index.html:308`.
+  --cor-quadro: #142546;
   --cobertura-topo-texto: 90%;
   --cobertura-topo-lado: 90%;
+  --cobertura-secao: 90%;
   --cor-whatsapp: #25d366;
   --cor-sobre-whatsapp: #061227;
   --sombra-card: 0 30px 70px -30px rgba(0, 0, 0, 0.7);

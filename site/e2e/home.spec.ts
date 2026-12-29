@@ -8,9 +8,9 @@ import {
 } from './apoio/medidas';
 import { contrasteSobreFoto } from './apoio/contraste-sobre-foto';
 
-// Meta O1 do PRD: a página inteira a 390×844 com no máximo 6.000 px. Era 5.908 (7 telas); o usuário a
-// subiu em 29/12/2026, para caber o WhatsApp da equipe e do contato.
-const META_PAGINA = 6000;
+// Meta O1 do PRD: a página inteira a 390×844 com no máximo 6.500 px. Era 5.908 (7 telas); o usuário a
+// subiu em 29/12/2026, primeiro para 6.000 e depois para 6.500, para caber o que pediu na página.
+const META_PAGINA = 6500;
 
 for (const tema of ['light', 'dark'] as const) {
   test.describe(`tema ${tema}`, () => {
@@ -90,7 +90,8 @@ test('sem faixa em movimento nem faixa de números', async ({ page }) => {
   await page.goto('/');
 
   const texto = await page.locator('body').innerText();
-  for (const removido of ['3 frentes', '24/7', '100%', '2 especialistas']) {
+  // A faixa de números voltou corrigida (decisão do usuário): sem os números que contradiziam o site.
+  for (const removido of ['3 frentes', '24/7', '2 especialistas']) {
     expect(texto, removido).not.toContain(removido);
   }
   expect(await page.locator('.marquee, [class*="marquee"]').count()).toBe(0);
@@ -220,4 +221,129 @@ for (const [largura, minimo] of [
     expect(larguras).toHaveLength(2);
     for (const l of larguras) expect(l).toBeGreaterThanOrEqual(minimo);
   });
+}
+
+// Pedido do usuário ("muito contorno amarelo") e skill ui-ux-pro-max (Minimalism & Swiss: um só
+// destaque): só o resultado do simulador tem contorno dourado.
+for (const tema of ['light', 'dark'] as const) {
+  test(`tema ${tema}: no máximo um card com contorno dourado na página inicial`, async ({
+    page,
+  }) => {
+    await abrirNoTema(page, '/', tema);
+
+    const dourados = await page.evaluate(() => {
+      const ouro = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-borda-destaque')
+        .trim();
+      const sonda = document.createElement('div');
+      sonda.style.color = ouro;
+      document.body.append(sonda);
+      const rgb = getComputedStyle(sonda).color;
+      sonda.remove();
+      // Botão escolhido (`aria-pressed`) mostra estado, e não é decoração: fica de fora.
+      return [...document.querySelectorAll('main *')]
+        .filter((el) => !el.matches('[aria-pressed="true"]'))
+        .filter((el) => {
+          const e = getComputedStyle(el);
+          return ['Top', 'Right', 'Bottom', 'Left'].some(
+            (lado) =>
+              e.getPropertyValue(`border-${lado.toLowerCase()}-color`) === rgb &&
+              parseFloat(e.getPropertyValue(`border-${lado.toLowerCase()}-width`)) > 0,
+          );
+        })
+        .map((el) => el.className || el.tagName);
+    });
+    expect(dourados.length, JSON.stringify(dourados)).toBeLessThanOrEqual(1);
+  });
+}
+
+// Cards do Desafio refeitos (pedido do usuário, com a skill ui-ux-pro-max).
+test('cada dor tem ícone decorativo e leva, por clique, à página da frente que a resolve', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const cards = page.locator('#desafio .dor');
+  await expect(cards).toHaveCount(4);
+
+  for (const card of await cards.all()) {
+    await expect(card.locator('svg')).toHaveAttribute('aria-hidden', 'true');
+    await expect(card.getByRole('link')).toHaveAttribute('href', /^\/servicos\//);
+  }
+  await cards.first().getByRole('link').click();
+  await expect(page).toHaveURL(/\/servicos\/treinamentos-capacitacao$/);
+});
+
+test('a 1280 px, os 4 cards do Desafio têm a mesma altura e o pé alinhado', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+
+  const medidas = await page.locator('#desafio .dor').evaluateAll((cards) =>
+    cards.map((c) => ({
+      altura: Math.round(c.getBoundingClientRect().height),
+      pe: Math.round(c.querySelector('.dor__frente')!.getBoundingClientRect().bottom),
+    })),
+  );
+  expect(new Set(medidas.map((m) => m.altura)).size).toBe(1);
+  expect(new Set(medidas.map((m) => m.pe)).size).toBe(1);
+});
+
+test('no tablet e no PC, o selo da foto do topo tem o logo da TD ao lado do nome', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const selo = page.locator('#topo .foto__selo');
+
+  await expect(selo.locator('app-logo svg')).toBeVisible();
+  await expect(selo).toContainText('Thiago Braga');
+  const logo = (await selo.locator('app-logo').boundingBox())!;
+  const nome = (await selo.getByText('Thiago Braga').boundingBox())!;
+  expect(logo.x + logo.width).toBeLessThanOrEqual(nome.x);
+});
+
+// Faixa de números do site antigo (`original/index.html:678-690`), corrigida pelo usuário:
+// 4 frentes (o site lista 4), 100% sob medida e especialistas dedicados, sem quantidade nem "24/7".
+test('a faixa de números fica logo acima de "Nossas soluções", com os 3 itens corrigidos', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const antesDasSolucoes = await page.evaluate(() =>
+    document
+      .querySelector('#solucoes')!
+      .previousElementSibling?.classList.contains('numeros-secao'),
+  );
+  expect(antesDasSolucoes).toBe(true);
+  const itens = page.locator('.numeros__item');
+  await expect(itens).toHaveCount(3);
+  await expect(itens.nth(0)).toContainText('4');
+  await expect(itens.nth(0)).toContainText('Frentes de gestão');
+  await expect(itens.nth(1)).toContainText('100%');
+  await expect(itens.nth(1)).toContainText('Sob medida à frota');
+  await expect(itens.nth(2)).toContainText('Especialistas dedicados');
+  await expect(itens.nth(2)).not.toContainText(/\d/);
+});
+
+for (const tema of ['light', 'dark'] as const) {
+  for (const largura of [390, 1440]) {
+    test(`tema ${tema} a ${largura} px: "Nossas soluções" tem a foto do galpão e o texto com contraste`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: largura, height: 900 });
+      await abrirNoTema(page, '/', tema);
+      await page.locator('#solucoes').scrollIntoViewIfNeeded();
+      await page.waitForLoadState('networkidle');
+
+      const fundo = await page
+        .locator('#solucoes')
+        .evaluate((el) => getComputedStyle(el, '::before').backgroundImage);
+      expect(fundo).toContain('log-warehouse.jpg');
+      const medidas = await contrasteSobreFoto(
+        page,
+        page.locator('#solucoes app-section-header'),
+        '#solucoes app-section-header',
+      );
+      for (const m of medidas) expect(m.minimo, m.texto).toBeGreaterThanOrEqual(m.exigido);
+    });
+  }
 }

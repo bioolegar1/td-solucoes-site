@@ -1,0 +1,121 @@
+.simulador {
+  display: grid;
+  gap: var(--espaco-3);
+
+  &__dica {
+    margin: var(--espaco-1) 0 var(--espaco-3);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  &__org {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espaco-2);
+
+    button {
+      min-height: var(--alvo-minimo);
+      border: 1px solid var(--cor-borda-forte);
+      border-radius: var(--raio-pequeno);
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+
+      &[aria-pressed='true'] {
+        background: var(--cor-destaque);
+        border-color: var(--cor-destaque);
+        color: var(--cor-sobre-destaque);
+      }
+    }
+  }
+
+  &__legenda {
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cor-destaque-texto);
+  }
+
+  &__economia {
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-grande);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  &__anual {
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+
+  &__numeros {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-3);
+    margin: var(--espaco-4) 0;
+
+    dt {
+      font-size: var(--texto-pequeno);
+      color: var(--cor-texto-suave);
+    }
+
+    dd {
+      font-family: var(--fonte-titulo);
+      font-size: var(--texto-medio);
+      font-weight: 800;
+    }
+  }
+
+  &__cta {
+    width: 100%;
+  }
+
+  &__nota {
+    margin-top: var(--espaco-3);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto-suave);
+  }
+}
+
+.campo {
+  margin-top: var(--espaco-2);
+
+  &__cabeca {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+  }
+
+  &__rotulo {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  &__valor {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-weight: 800;
+    color: var(--cor-destaque-texto);
+  }
+
+  // A área de toque tem 44 px de altura; o trilho que se vê continua fino.
+  &__faixa {
+    display: block;
+    width: 100%;
+    height: var(--alvo-minimo);
+    margin: 0;
+    background: transparent;
+    accent-color: var(--cor-destaque-texto);
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 768px) {
+  .simulador {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}

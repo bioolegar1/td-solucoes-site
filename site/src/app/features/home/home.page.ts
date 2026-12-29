@@ -5,22 +5,27 @@ import { HeroComponent } from './hero/hero.component';
 import { ProblemaSolucaoComponent } from './problema-solucao/problema-solucao.component';
 import { ProvaComponent } from './prova/prova.component';
 import { ServicosResumoComponent } from './servicos-resumo/servicos-resumo.component';
+import { SimuladorComponent } from './simulador/simulador.component';
 
 /**
  * Página inicial como uma narrativa só (RF1.1). Os ids das seções são os do site antigo, para links
- * já compartilhados continuarem funcionando. O simulador (5.0) e o contato (7.0) entram nos espaços
- * reservados.
+ * já compartilhados continuarem funcionando. O contato (7.0) entra no espaço reservado.
  */
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HeroComponent, ProblemaSolucaoComponent, ServicosResumoComponent, ProvaComponent],
+  imports: [
+    HeroComponent,
+    ProblemaSolucaoComponent,
+    ServicosResumoComponent,
+    SimuladorComponent,
+    ProvaComponent,
+  ],
   template: `
     <section id="topo"><app-hero /></section>
     <section id="desafio" class="secao-home"><app-problema-solucao /></section>
     <section id="solucoes" class="secao-home secao-home--alt"><app-servicos-resumo /></section>
-    <!-- Espaço reservado para o simulador (tarefa 5.0). -->
-    <section id="simulador"></section>
+    <section id="simulador" class="secao-home"><app-simulador /></section>
     <section id="equipe" class="secao-home"><app-prova /></section>
     <!-- Espaço reservado para o contato (tarefa 7.0). -->
     <section id="contato"></section>

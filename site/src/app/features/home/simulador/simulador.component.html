@@ -1,0 +1,98 @@
+<div class="envoltorio">
+  <app-section-header
+    [numerada]="true"
+    rotulo="Simule seu ganho"
+    titulo="Quanto sua operação pode economizar e organizar"
+    subtitulo="Ajuste os dados da sua operação e veja uma projeção do que dá pra ganhar com a gestão da TD. Leva 20 segundos."
+  />
+
+  <div class="simulador">
+    <app-card class="simulador__entrada">
+      <h3>Sua operação hoje</h3>
+      <p class="simulador__dica">Arraste os controles — a projeção atualiza na hora.</p>
+
+      @for (controle of controles; track controle.campo) {
+        <div class="campo">
+          <div class="campo__cabeca">
+            <label class="campo__rotulo" [for]="'sim-' + controle.campo">{{
+              controle.rotulo
+            }}</label>
+            <span class="campo__valor" aria-hidden="true">{{
+              controle.exibir(entrada()[controle.campo])
+            }}</span>
+          </div>
+          <input
+            type="range"
+            class="campo__faixa"
+            [id]="'sim-' + controle.campo"
+            [min]="controle.min"
+            [max]="controle.max"
+            [step]="controle.passo"
+            [value]="entrada()[controle.campo]"
+            [attr.aria-valuetext]="controle.anunciar(entrada()[controle.campo])"
+            (input)="mudar(controle.campo, $event)"
+          />
+        </div>
+      }
+
+      <div class="campo">
+        <p class="campo__rotulo" id="sim-org-rotulo">Organização atual</p>
+        <div class="simulador__org" role="group" aria-labelledby="sim-org-rotulo">
+          @for (opcao of organizacoes; track opcao.org) {
+            <button
+              type="button"
+              [attr.aria-pressed]="entrada().org === opcao.org"
+              (click)="escolher(opcao.org)"
+            >
+              {{ opcao.rotulo }}
+            </button>
+          }
+        </div>
+      </div>
+    </app-card>
+
+    <app-card variante="destaque" class="simulador__resultado">
+      <div>
+        <p class="simulador__legenda">Economia mensal estimada</p>
+        <p class="simulador__economia">
+          {{ brl(resultado().ecoMin) }} – {{ brl(resultado().ecoMax) }}
+        </p>
+        <p class="simulador__anual">
+          ≈ {{ brl(resultado().ecoMinAno) }} – {{ brl(resultado().ecoMaxAno) }} por ano
+        </p>
+      </div>
+
+      <dl class="simulador__numeros">
+        <div>
+          <dt>Horas/mês recuperadas</dt>
+          <dd class="simulador__horas">{{ resultado().horasRecuperadas }}h</dd>
+        </div>
+        <div>
+          <dt>Menos retrabalho/erros</dt>
+          <dd class="simulador__erros">até {{ resultado().reducaoErros }}%</dd>
+        </div>
+        <div>
+          <dt>Organização hoje</dt>
+          <dd>{{ resultado().orgHoje }}%</dd>
+        </div>
+        <div>
+          <dt>Organização com a TD</dt>
+          <dd>{{ resultado().orgTd }}%</dd>
+        </div>
+      </dl>
+
+      <a
+        class="botao botao--whatsapp simulador__cta"
+        [href]="whatsapp()"
+        target="_blank"
+        rel="noopener"
+      >
+        Quero essa projeção na prática<span class="so-leitor"> (abre o WhatsApp em nova aba)</span>
+      </a>
+      <p class="simulador__nota">
+        Projeção estimada com base em médias do setor. O resultado real depende de um diagnóstico
+        gratuito com a TD.
+      </p>
+    </app-card>
+  </div>
+</div>

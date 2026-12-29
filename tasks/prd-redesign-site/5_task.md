@@ -32,10 +32,10 @@ Atende F6 (RF6.1–RF6.6).
 
 ## Subtarefas
 
-- [ ] 5.1 Escrever o teste de caracterização **antes** e a função `calcularSimulacao`.
-- [ ] 5.2 Criar o `SimuladorComponent` e encaixá-lo no lugar reservado da `HomePage` (ou numa página de vitrine, se a
+- [x] 5.1 Escrever o teste de caracterização **antes** e a função `calcularSimulacao`.
+- [x] 5.2 Criar o `SimuladorComponent` e encaixá-lo no lugar reservado da `HomePage` (ou numa página de vitrine, se a
   4.0 ainda não terminou).
-- [ ] 5.3 Escrever os testes de componente e E2E e o relatório `5_task_relatorio.md`.
+- [x] 5.3 Escrever os testes de componente e E2E e o relatório `5_task_relatorio.md`.
 
 ## Detalhes de Implementação
 
@@ -49,9 +49,9 @@ original (`Math.round`).
 
 ### Frontend (se aplicável)
 
-- [ ] Criar os models e a função pura
-- [ ] Criar o `SimuladorComponent`
-- [ ] Estilização dos controles nos dois temas
+- [x] Criar os models e a função pura
+- [x] Criar o `SimuladorComponent`
+- [x] Estilização dos controles nos dois temas
 
 ## Critérios de Sucesso
 
@@ -70,18 +70,18 @@ original (`Math.round`).
 
 ### Frontend
 
-- [ ] `simulacao.spec.ts`:
+- [x] `simulacao.spec.ts`:
   - padrão = 4.097 a 7.416;
   - ano = mês × 12;
   - mínimos e máximos dos 5 controles;
   - as 3 organizações.
-- [ ] `simulador.component.spec.ts`:
+- [x] `simulador.component.spec.ts`:
   - valor inicial vindo do cálculo;
   - mudar um controle atualiza o resultado e o `href` do WhatsApp.
 
 ### Integração
 
-- [ ] `e2e/simulador.spec.ts`:
+- [x] `e2e/simulador.spec.ts`:
   - setas do teclado mudam o valor;
   - alvos ≥ 44 px;
   - botão com no máximo 2 linhas a 320 px;

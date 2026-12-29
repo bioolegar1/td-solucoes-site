@@ -1,0 +1,31 @@
+// Botões de ação do site: principal (WhatsApp) e secundário. Alvo mínimo de 44 px.
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-3) var(--espaco-5);
+  border-radius: var(--raio-pequeno);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-pequeno);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+
+  &--whatsapp {
+    background: var(--cor-whatsapp);
+    color: var(--cor-sobre-whatsapp);
+  }
+
+  &--secundario {
+    border: 1.5px solid var(--cor-borda-forte);
+    color: var(--cor-texto);
+
+    &:hover {
+      border-color: var(--cor-destaque-texto);
+    }
+  }
+}

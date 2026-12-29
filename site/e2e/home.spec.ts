@@ -7,13 +7,13 @@ import {
   violacoesGraves,
 } from './apoio/medidas';
 
-// Orçamento da tarefa 4.0 (decisão): até 3.000 px de conteúdo a 390×844, para o simulador e o
-// contato caberem depois dentro dos 5.908 px da página inteira (PRD O1).
-const ORCAMENTO_CONTEUDO = 3000;
+// Meta O1 do PRD: a página inteira a 390×844 com no máximo 7 telas (5.908 px). Na tarefa 4.0 o
+// orçamento só do conteúdo dela era 3.000 px; a partir da 5.0 vale a meta da página inteira.
+const META_PAGINA = 5908;
 
 for (const tema of ['light', 'dark'] as const) {
   test.describe(`tema ${tema}`, () => {
-    test('a 390×844, o conteúdo da página inicial cabe no orçamento', async ({ page }, info) => {
+    test('a 390×844, a página inicial inteira cabe na meta O1', async ({ page }, info) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await abrirNoTema(page, '/', tema);
 
@@ -27,7 +27,7 @@ for (const tema of ['light', 'dark'] as const) {
         contentType: 'application/json',
       });
 
-      expect(alturas.conteudo).toBeLessThanOrEqual(ORCAMENTO_CONTEUDO);
+      expect(alturas.pagina).toBeLessThanOrEqual(META_PAGINA);
     });
 
     test('a primeira tela a 390×844 tem a proposta, o WhatsApp e o atendimento remoto ou híbrido', async ({

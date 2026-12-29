@@ -172,3 +172,29 @@ test('a 1280 px, o cabeçalho tem 86 px e a carreta passa abaixo dos textos do m
     });
   expect((await carreta.boundingBox())!.y).toBeGreaterThanOrEqual(fimDosTextos);
 });
+
+// Pedido do usuário: descendo, a carreta vai da esquerda para a direita; subindo, ela vira para a
+// esquerda. A estrada dourada não muda.
+test('a carreta vira para a esquerda quando a página sobe, e volta ao descer', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const carreta = page.locator('app-site-header .cabecalho__carreta');
+  const sentido = () =>
+    carreta.evaluate((e) => Math.sign(new DOMMatrix(getComputedStyle(e).transform).a));
+  const trilha = () =>
+    page
+      .locator('app-site-header .cabecalho__trilha')
+      .evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+
+  await page.mouse.wheel(0, 2000);
+  await expect.poll(sentido).toBe(1);
+  const trilhaDescendo = await trilha();
+
+  await page.mouse.wheel(0, -600);
+  await expect.poll(sentido).toBe(-1);
+  expect(await trilha()).toBeLessThan(trilhaDescendo);
+  expect(await trilha()).toBeGreaterThan(0);
+
+  await page.mouse.wheel(0, 300);
+  await expect.poll(sentido).toBe(1);
+});

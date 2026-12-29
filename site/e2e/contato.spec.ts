@@ -277,3 +277,40 @@ for (const largura of [390, 1280]) {
     expect(politica.y).toBeGreaterThanOrEqual(botao.y + botao.height);
   });
 }
+
+// Botões do WhatsApp (pedido do usuário, nos cards da equipe): no hover, degradê do verde ao verde
+// claro, 5% maior e com sombra. Medido no botão do contato, que usa a mesma classe dos cards.
+for (const tema of ['light', 'dark'] as const) {
+  test(`tema ${tema}: no hover, o botão do WhatsApp ganha degradê, cresce 5% e tem sombra`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await abrirNoTema(page, '/', tema);
+    const botao = page.locator('#contato a.botao--whatsapp').first();
+    await botao.scrollIntoViewIfNeeded();
+    const antes = await botao.evaluate((e) => getComputedStyle(e).backgroundPosition);
+
+    await botao.hover();
+    await expect
+      .poll(() => botao.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a))
+      .toBeCloseTo(1.05, 2);
+    const estilo = await botao.evaluate((e) => {
+      const s = getComputedStyle(e);
+      return { imagem: s.backgroundImage, posicao: s.backgroundPosition, sombra: s.boxShadow };
+    });
+    expect(estilo.imagem).toContain('linear-gradient');
+    expect(estilo.posicao).not.toBe(antes);
+    expect(estilo.sombra).not.toBe('none');
+  });
+}
+
+test('com movimento reduzido, o botão do WhatsApp não cresce no hover', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const botao = page.locator('#contato a.botao--whatsapp').first();
+  await botao.scrollIntoViewIfNeeded();
+  await botao.hover();
+  await page.waitForTimeout(400);
+  expect(await botao.evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+});

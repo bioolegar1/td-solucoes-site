@@ -78,6 +78,16 @@ describe('ProvaComponent: WhatsApp de cada profissional', () => {
     expect(link.textContent).toContain('(67) 90000-0001');
   });
 
+  // Pedido do usuário: no pé do card, um botão do WhatsApp (o mesmo do site, com o efeito no hover).
+  it('o WhatsApp de cada pessoa é um botão do WhatsApp no pé do card', () => {
+    const el = montarCom({ thiago: '5567900000001', daniela: '556733334444' });
+    for (const link of el.querySelectorAll<HTMLAnchorElement>('.pessoa a[href*="wa.me"]')) {
+      expect(link.classList).toContain('botao');
+      expect(link.classList).toContain('botao--whatsapp');
+      expect(link.querySelector('app-icone-whatsapp')).not.toBeNull();
+    }
+  });
+
   it('sem número configurado, a pessoa fica sem o botão', () => {
     const el = montarCom({ thiago: '5567900000001' });
 

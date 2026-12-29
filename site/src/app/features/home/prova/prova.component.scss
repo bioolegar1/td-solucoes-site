@@ -63,23 +63,17 @@ blockquote {
     color: var(--cor-destaque-texto);
   }
 
-  // Nome e, ao lado, o botão do WhatsApp da pessoa. Redondo, de 44 px, para não somar altura ao card.
+  // Botão do WhatsApp da pessoa, com o número à vista, no pé do card (pedido do usuário). O efeito
+  // de hover é o dos botões do WhatsApp do site (`_botoes.scss`).
   &__whatsapp {
-    display: inline-flex;
-    align-items: center;
     gap: var(--espaco-2);
-    min-height: var(--alvo-minimo);
-    margin-top: var(--espaco-1);
-    font-size: var(--texto-pequeno);
-    font-weight: 700;
-    color: var(--cor-texto);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    align-self: flex-end;
+    padding-inline: var(--espaco-4);
+    white-space: nowrap;
 
     app-icone-whatsapp {
       width: 1.25rem;
       height: 1.25rem;
-      color: var(--cor-whatsapp);
     }
   }
 
@@ -119,7 +113,10 @@ blockquote {
 
 .pessoa__whatsapp {
   margin-top: auto;
-  padding-top: var(--espaco-1);
+}
+
+.pessoa__formacao {
+  margin-bottom: var(--espaco-3);
 }
 
 @media (min-width: 768px) {

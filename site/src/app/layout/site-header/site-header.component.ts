@@ -34,6 +34,7 @@ const ehInicial = (url: string) => url.split(/[?#]/)[0] === '/';
   host: {
     '[class.cabecalho--inicial]': 'naInicial()',
     '[class.cabecalho--rolado]': 'rolou()',
+    '[class.cabecalho--subindo]': 'subindo()',
     '[style.--progresso]': 'progresso()',
   },
 })
@@ -64,15 +65,21 @@ export class SiteHeaderComponent {
 
   protected readonly rolou = signal(false);
   protected readonly progresso = signal(0);
+  // Subindo a página, a carreta vira para a esquerda (pedido do usuário).
+  protected readonly subindo = signal(false);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
       let quadro = 0;
+      let ultimoY = window.scrollY;
       const medir = () => {
         quadro = 0;
         const maximo = document.documentElement.scrollHeight - window.innerHeight;
-        this.rolou.set(window.scrollY > 8);
+        const y = window.scrollY;
+        if (y !== ultimoY) this.subindo.set(y < ultimoY);
+        ultimoY = y;
+        this.rolou.set(y > 8);
         this.progresso.set(maximo > 0 ? Math.min(1, window.scrollY / maximo) : 0);
       };
       // Uma medida por quadro, no máximo.

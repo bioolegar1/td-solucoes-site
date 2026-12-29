@@ -207,6 +207,7 @@
       left: calc(var(--progresso, 0) * (100% - 2.75rem));
       width: 2.75rem;
       height: auto;
+      transition: transform var(--duracao-media) var(--curva-padrao);
     }
   }
 
@@ -228,6 +229,11 @@
 
   :host(.cabecalho--rolado) .cabecalho__estrada {
     opacity: 1;
+  }
+
+  // Subindo, a carreta vira de frente para a esquerda; a estrada continua igual.
+  :host(.cabecalho--subindo) .cabecalho__carreta {
+    transform: scaleX(-1);
   }
 }
 

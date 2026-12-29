@@ -16,9 +16,27 @@
   text-align: center;
   text-decoration: none;
 
+  // WhatsApp: no hover, desliza para o degradê do verde ao verde claro, cresce 5% e ganha sombra
+  // (pedido do usuário). O degradê não anima direto: o fundo tem o dobro da largura e só a posição
+  // muda. Texto azul-marinho: 9,42:1 no verde e mais no verde claro.
   &--whatsapp {
-    background: var(--cor-whatsapp);
+    background: linear-gradient(
+        110deg,
+        var(--cor-whatsapp) 0%,
+        var(--cor-whatsapp) 50%,
+        var(--cor-whatsapp-claro) 100%
+      )
+      0 0 / 200% 100%;
     color: var(--cor-sobre-whatsapp);
+    transition:
+      background-position var(--duracao-media) var(--curva-padrao),
+      transform var(--duracao-media) var(--curva-padrao),
+      box-shadow var(--duracao-media) var(--curva-padrao);
+
+    &:hover {
+      background-position: 100% 0;
+      box-shadow: 0 12px 24px -10px color-mix(in srgb, var(--cor-whatsapp) 70%, #000);
+    }
   }
 
   &--secundario {
@@ -42,5 +60,11 @@
   &[aria-disabled='true'] {
     opacity: 0.6;
     cursor: progress;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao--whatsapp:hover {
+    transform: scale(1.05);
   }
 }

@@ -63,6 +63,9 @@ Junta o que hoje está repetido em Desafio, Diferenciais/Benefícios e Modalidad
   3 vezes, aparecem no máximo 1 vez cada.
 - **RF1.3** A seção "Modalidade" deixa de existir como seção. A informação vira uma linha no topo ou no contato.
 - **RF1.4** Sai a faixa em movimento (marquee). A foto do Thiago aparece uma vez só.
+  **Decisão do usuário (29/12/2026):** a foto do Thiago volta ao topo, como no site antigo, só a partir de 768 px (no
+  celular o topo fica sem foto, para manter a meta O1). A seção da equipe mantém a foto pequena dele, então no
+  tablet e no PC ele aparece duas vezes.
 
 ### F2 — Caminho de contato único no mobile
 

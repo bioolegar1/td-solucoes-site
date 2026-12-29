@@ -85,21 +85,42 @@ test('cada mensagem aparece uma vez: "remoto ou híbrido" e "sob medida" no máx
   expect(texto.split('sob medida').length - 1).toBeLessThanOrEqual(1);
 });
 
-test('a foto do Thiago aparece uma vez só, sem faixa em movimento nem faixa de números', async ({
-  page,
-}) => {
+test('sem faixa em movimento nem faixa de números', async ({ page }) => {
   await page.goto('/');
 
-  const fotos = await page
-    .locator('img')
-    .evaluateAll((imgs) => imgs.map((img) => (img as HTMLImageElement).getAttribute('src') ?? ''));
-  expect(fotos.filter((src) => src.includes('thiago')).length).toBe(1);
   const texto = await page.locator('body').innerText();
   for (const removido of ['3 frentes', '24/7', '100%', '2 especialistas']) {
     expect(texto, removido).not.toContain(removido);
   }
   expect(await page.locator('.marquee, [class*="marquee"]').count()).toBe(0);
 });
+
+// Decisão do usuário (29/12/2026): a foto do Thiago volta ao topo, como no site antigo, só a partir
+// de 768 px; no celular o topo fica sem foto, para manter a meta O1. A equipe mantém a foto pequena.
+test('no tablet e no PC, a foto do Thiago aparece no topo, ao lado do texto', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/');
+  const foto = page.locator('#topo img[src="img/thiago-hero.jpg"]');
+
+  await expect(foto).toBeVisible();
+  await expect(foto).toHaveAttribute('alt', /Thiago Braga/);
+  const caixaFoto = (await foto.boundingBox())!;
+  const caixaTitulo = (await page.locator('#topo h1').boundingBox())!;
+  expect(caixaFoto.x).toBeGreaterThan(caixaTitulo.x + caixaTitulo.width - 1);
+  expect(caixaFoto.y).toBeLessThan(768);
+});
+
+for (const largura of [320, 390]) {
+  test(`a ${largura} px, o topo fica sem foto e a equipe mantém a foto do Thiago`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 844 });
+    await page.goto('/');
+
+    await expect(page.locator('#topo img')).toBeHidden();
+    await expect(page.locator('#equipe img[src="img/thiago-team.jpg"]')).toHaveCount(1);
+  });
+}
 
 test('as imagens declaram largura e altura, e as de fora da primeira tela carregam sob demanda', async ({
   page,

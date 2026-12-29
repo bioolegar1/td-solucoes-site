@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   // A seção vai de borda a borda; o texto respeita a largura do conteúdo.
-  padding: var(--espaco-6) var(--margem-lateral);
+  padding: var(--espaco-6) 0;
   overflow: hidden;
 
   // Foto da estrada sob o fundo do tema: 90% de cobertura deixa a foto como textura e mantém o
@@ -20,9 +20,11 @@
       url('/img/log-highway.jpg') center 40% / cover no-repeat;
   }
 
-  &__conteudo {
+  // Mesma largura e margem do `.envoltorio` e do cabeçalho, para o texto alinhar com o logo.
+  &__grade {
     max-width: var(--largura-conteudo);
     margin: 0 auto;
+    padding-inline: var(--margem-lateral);
   }
 
   &__rotulo {
@@ -78,5 +80,88 @@
   .topo__texto {
     margin-bottom: var(--espaco-6);
     font-size: var(--texto-medio);
+  }
+}
+
+// Foto do Thiago: escondida no celular (decisão do usuário, para manter a meta de 7 telas). Com
+// `loading="lazy"` e `display: none`, o celular nem baixa a imagem.
+.foto {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .topo__grade {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: var(--espaco-7);
+    align-items: center;
+  }
+
+  .foto {
+    display: block;
+    justify-self: end;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .foto__moldura {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda-destaque);
+    border-radius: var(--raio-grande);
+    box-shadow: var(--sombra-card);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 16%;
+    }
+  }
+
+  .foto__canto {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    border: 3px solid var(--cor-destaque);
+
+    &--1 {
+      top: 14px;
+      left: 14px;
+      border-right: 0;
+      border-bottom: 0;
+    }
+
+    &--2 {
+      top: 14px;
+      right: 14px;
+      border-left: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .foto__selo {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: grid;
+    gap: var(--espaco-1);
+    padding: var(--espaco-3) var(--espaco-4);
+    border-radius: var(--raio-medio);
+    background: var(--cor-sobre-foto-fundo);
+    color: var(--cor-sobre-foto-texto);
+
+    strong {
+      font-family: var(--fonte-titulo);
+      font-weight: 800;
+    }
+
+    span {
+      font-size: var(--texto-pequeno);
+      font-weight: 600;
+      color: var(--cor-sobre-foto-destaque);
+    }
   }
 }

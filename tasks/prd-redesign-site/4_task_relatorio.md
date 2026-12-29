@@ -173,3 +173,28 @@ Observações da 2ª revisão que ficam para depois:
 - **6.0 ou 8.0:** o ramo "visível" do `shell.spec` depende do serviço provisório não rolar a 390×844. Quando a página
   de serviço ganhar conteúdo, trocar esse ramo pela 404 e medir o cruzamento no fim da política.
 - **8.0:** o servidor local procura `404.html`, que o build ainda não gera.
+
+## Ajuste pedido pelo usuário depois da 8.0 (29/12/2026): foto do Thiago no topo
+
+"Quero manter a foto do cara no começo igual estava no outro." Perguntado, o usuário escolheu:
+
+- **Foto no topo só a partir de 768 px**, ao lado do texto, como no site antigo (`original/index.html:578-595`), com
+  moldura, cantos dourados e selo "Thiago Braga / Especialista em Logística". No celular o topo fica sem foto. Com
+  `display: none` e `loading="lazy"`, o celular nem baixa a imagem (medido: 0 requisições a `thiago-hero.jpg` a 390
+  px, 1 a 768 e a 1440).
+- **A equipe mantém a foto pequena**: no tablet e no PC, o Thiago aparece duas vezes. O RF1.4 foi atualizado no PRD.
+
+**Decisões:**
+
+- O ponto verde "Disponível p/ novas operações" do original, que pulsava sem parar, não entrou (RF4.5).
+- O segundo canto dourado ficou no alto, à direita. No original ele ficava embaixo, quase todo escondido pelo selo.
+- O selo usa os tokens `--cor-sobre-foto-*`, iguais nos dois temas, porque fica sempre sobre a mesma foto.
+- O texto do topo passou a alinhar com o logo e com as seções: 144 px a 1440 e 16 px a 390. Antes começava 24 px
+  mais à esquerda.
+
+**Medidas:** a altura a 390×844 não mudou (5.895 px no E2E, meta 5.908). `npx playwright test`: 95 passed.
+
+**Revert-checks:** foto escondida também no desktop: o teste "no tablet e no PC" falha. Foto visível no celular: o
+teste "topo fica sem foto" falha.
+
+Prints em `evidencias/4-foto/`, nos dois temas, a 768 e 1440 px.

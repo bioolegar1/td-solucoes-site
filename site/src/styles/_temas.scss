@@ -48,6 +48,14 @@
   color-scheme: dark;
 }
 
+// Sobre a foto do topo (selo com o nome), iguais nos dois temas: o fundo é a própria foto.
+// Valores de `original/index.html:110` e `:114-118`.
+:root {
+  --cor-sobre-foto-fundo: rgba(6, 18, 41, 0.82);
+  --cor-sobre-foto-texto: #ffffff;
+  --cor-sobre-foto-destaque: #ffd45e;
+}
+
 // O script do `index.html` sempre grava `data-theme`. Sem JavaScript, vale a preferência do sistema.
 :root,
 :root[data-theme='light'] {

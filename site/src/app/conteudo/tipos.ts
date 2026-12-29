@@ -8,6 +8,8 @@ export interface Servico {
   slug: string;
   titulo: string;
   itens: readonly string[];
+  /** Passos de "como funciona" na página do serviço (RF7.2). */
+  comoFunciona: readonly string[];
   seo: SeoInfo & { titulo: string };
 }
 

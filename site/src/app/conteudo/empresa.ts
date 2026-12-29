@@ -20,4 +20,6 @@ export const EMPRESA = {
   regiao: PENDENTE,
   email: PENDENTE,
   prazoResposta: PENDENTE,
+  // Por quanto tempo a TD guarda as mensagens recebidas pelo formulário (política de privacidade).
+  prazoGuardaContatos: PENDENTE,
 } as const;

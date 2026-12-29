@@ -14,6 +14,12 @@ export const routes: Routes = [
     path: 'politica-de-privacidade',
     loadComponent: () => import('./features/politica/politica.page').then((m) => m.PoliticaPage),
   },
+  // Pré-renderizada em `/404`; o `scripts/pos-build.mjs` a copia para `404.html`.
+  {
+    path: '404',
+    loadComponent: () =>
+      import('./features/nao-encontrada/nao-encontrada.page').then((m) => m.NaoEncontradaPage),
+  },
   // Conferência do design system: só existe no `ng serve`, fora do build de produção e do prerender.
   ...(typeof ngDevMode !== 'undefined' && ngDevMode
     ? [

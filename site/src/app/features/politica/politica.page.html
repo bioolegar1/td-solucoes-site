@@ -1,0 +1,74 @@
+<div class="envoltorio pagina politica">
+  <h1>Política de privacidade</h1>
+
+  <section>
+    <app-section-header titulo="Quem cuida dos seus dados" />
+    <p class="politica__controlador">
+      O controlador dos dados é <strong>{{ empresa.razaoSocial }}</strong> ({{ empresa.nome }}),
+      CNPJ {{ empresa.cnpj }}. Contato para assuntos de privacidade: {{ empresa.email }}.
+    </p>
+  </section>
+
+  <section>
+    <app-section-header titulo="O que coletamos pelo formulário e para quê" />
+    <p>
+      Pelo formulário de contato você informa nome, e-mail, assunto e mensagem (obrigatórios), e, se
+      quiser, empresa e telefone. Usamos esses dados só para responder ao seu contato e conversar
+      sobre os serviços que você pediu.
+    </p>
+    <p>
+      O simulador de economia roda no seu navegador e não envia nada. Os números só saem dele se
+      você clicar para falar pelo WhatsApp, na mensagem que você mesmo envia.
+    </p>
+  </section>
+
+  <section>
+    <app-section-header titulo="Quem recebe os dados" />
+    <app-card>
+      <ul>
+        <li>
+          <strong>Resend</strong>: serviço que entrega a mensagem do formulário no e-mail da TD.
+        </li>
+        <li>
+          <strong>Vercel</strong>: hospedagem do site e do envio do formulário. Como todo servidor
+          de site, recebe o endereço IP de quem visita.
+        </li>
+        <li><strong>WhatsApp</strong> (Meta): só quando você escolhe falar com a TD por ele.</li>
+        <li>
+          <strong>Google Analytics</strong>: só carrega se você aceitar no aviso de cookies, para
+          contar visitas e cliques de forma agregada. Se recusar, nada é enviado, e o site funciona
+          igual.
+        </li>
+        <li>
+          <strong>Google Fonts</strong>: as fontes do site são carregadas dos servidores do Google
+          em toda visita. Nessa hora o seu navegador informa o endereço IP ao Google.
+        </li>
+      </ul>
+    </app-card>
+  </section>
+
+  <section>
+    <app-section-header titulo="Guarda dos dados" />
+    <p>
+      O site não tem banco de dados e não guarda o que você envia. A mensagem fica na caixa de
+      e-mail da TD e no registro de envios do Resend. Prazo de guarda das mensagens:
+      {{ empresa.prazoGuardaContatos }}.
+    </p>
+    <p>
+      No seu navegador o site guarda a preferência de tema (claro ou escuro) e a sua escolha sobre
+      os cookies de métricas. Se você aceitar as métricas, o Google Analytics também grava os
+      cookies dele, que você apaga recusando no aviso de cookies ou limpando os dados do navegador.
+    </p>
+  </section>
+
+  <section>
+    <app-section-header titulo="Seus direitos e como pedir a exclusão" />
+    <p>
+      Pela Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018), você pode pedir acesso, correção
+      ou exclusão dos seus dados, e saber com quem foram compartilhados. Para pedir, escreva para
+      {{ empresa.email }} ou fale pelo WhatsApp {{ empresa.whatsappExibicao }}.
+    </p>
+  </section>
+
+  <p class="politica__atualizacao">Última atualização: 29/12/2026.</p>
+</div>

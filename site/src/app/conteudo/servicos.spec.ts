@@ -60,3 +60,16 @@ describe('SERVICOS', () => {
     for (const s of SERVICOS) expect(s.seo.descricao.length).toBeLessThanOrEqual(160);
   });
 });
+
+describe('ligação dos serviços com as dores', () => {
+  it('cada serviço tem exatamente uma dor, que vira "O problema" na página dele', async () => {
+    const { DORES } = await import('./dores');
+
+    for (const s of SERVICOS) {
+      expect(
+        DORES.filter((d) => d.servico === s.slug),
+        s.slug,
+      ).toHaveLength(1);
+    }
+  });
+});

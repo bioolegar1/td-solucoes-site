@@ -1,0 +1,46 @@
+.servico {
+  &__rotulo {
+    margin-bottom: var(--espaco-3);
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-pequeno);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cor-destaque-texto);
+  }
+
+  &__titulo {
+    margin-bottom: var(--espaco-6);
+  }
+
+  &__bloco {
+    margin-bottom: var(--espaco-7);
+  }
+
+  &__itens {
+    display: grid;
+    gap: var(--espaco-2);
+    padding-left: var(--espaco-5);
+  }
+
+  &__passos {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-left: var(--espaco-6);
+
+    li::marker {
+      font-weight: 800;
+      color: var(--cor-destaque-texto);
+    }
+  }
+
+  &__contato h2 {
+    margin-bottom: var(--espaco-4);
+  }
+
+  &__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+}

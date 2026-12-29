@@ -1,31 +1,55 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { DORES } from '../../conteudo/dores';
 import { servicoPorSlug } from '../../conteudo/servicos';
+import type { Dor, Servico } from '../../conteudo/tipos';
 import { SeoService } from '../../core/seo.service';
+import { CardComponent } from '../../shared/card/card.component';
+import { SectionHeaderComponent } from '../../shared/section-header/section-header.component';
+import { whatsappUrl } from '../../shared/whatsapp';
+import { NaoEncontradaPage } from '../nao-encontrada/nao-encontrada.page';
 
-// Provisória: o corpo da página de serviço e a 404 de slug desconhecido entram na tarefa 8.0.
+interface Pagina {
+  servico: Servico;
+  dor: Dor | undefined;
+  whatsapp: string;
+}
+
+/**
+ * Página de cada frente (F7): o problema (a dor do site antigo ligada à frente), o que a TD faz
+ * (itens de `original/index.html:637-673`), como funciona e o contato. Slug desconhecido mostra a 404.
+ */
 @Component({
   selector: 'app-servico-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div class="envoltorio pagina">
-    <h1>{{ servico?.titulo ?? 'Serviço não encontrado' }}</h1>
-  </div>`,
+  imports: [RouterLink, CardComponent, SectionHeaderComponent, NaoEncontradaPage],
+  templateUrl: './servico.page.html',
+  styleUrl: './servico.page.scss',
 })
 export class ServicoPage {
-  private readonly slug = inject(ActivatedRoute).snapshot.paramMap.get('slug') ?? '';
-  protected readonly servico = servicoPorSlug(this.slug);
+  protected readonly pagina = signal<Pagina | null>(null);
 
   constructor() {
     const seo = inject(SeoService);
-    if (this.servico) {
-      seo.definir({ ...this.servico.seo, caminho: `/servicos/${this.servico.slug}` });
-    } else {
-      seo.definir({
-        titulo: 'Serviço não encontrado',
-        descricao: 'Este serviço não existe.',
-        caminho: `/servicos/${this.slug}`,
-        indexar: false,
+    // `paramMap`, e não `snapshot`: se o roteador reaproveitar o componente entre dois serviços, a
+    // página e o SEO acompanham a troca. O primeiro valor chega já no construtor, então o
+    // prerender sai com o SEO certo.
+    inject(ActivatedRoute)
+      .paramMap.pipe(takeUntilDestroyed())
+      .subscribe((params) => {
+        const servico = servicoPorSlug(params.get('slug') ?? '');
+        if (!servico) {
+          // A `NaoEncontradaPage` define o SEO (com `noindex`) quando aparece.
+          this.pagina.set(null);
+          return;
+        }
+        seo.definir({ ...servico.seo, caminho: `/servicos/${servico.slug}` });
+        this.pagina.set({
+          servico,
+          dor: DORES.find((d) => d.servico === servico.slug),
+          whatsapp: whatsappUrl(`servico:${servico.slug}`),
+        });
       });
-    }
   }
 }

@@ -26,7 +26,7 @@ Atende RF8.3, F9 e F10.
   - sem aceite, **nenhuma** requisição a `googletagmanager.com` ou `google-analytics.com`;
   - no aceite, injeta o `gtag.js` com o ID de `conteudo/empresa.ts` (`GA4_ID`, pendente da TD) e chama
     `gtag('consent','update',{analytics_storage:'granted'})`;
-  - revogar o aceite para a coleta.
+  - revogar o aceite para a coleta e **apaga os cookies do GA** (`autoClear` do vanilla-cookieconsent), como promete a política (`politica.page.html`, seção Guarda dos dados; revisão da 8.0).
 - **Eventos:**
   - `whatsapp_clique` com `origem` (`fab`, `topo`, `simulador`, `servico:<slug>`, `contato`);
   - `contato_enviado`;
@@ -78,7 +78,7 @@ Conhecidos** (CSP, cota). PRD F8–F10.
 
 - Sem aceite: 0 requisições a domínios do Google Analytics (as fontes do Google continuam, por decisão).
 - Com aceite: o evento `whatsapp_clique` sai com a origem certa (requisição `collect` interceptada).
-- `sitemap.xml` com as 7 URLs (início, 4 serviços, política e âncoras não), válido como XML.
+- `sitemap.xml` com as 6 URLs (início, 4 serviços e política; sem âncoras e **sem `/404`**), válido como XML.
 - Console sem violação de CSP; 6º envio seguido devolve 429 na prévia.
 
 ## Testes da Tarefa

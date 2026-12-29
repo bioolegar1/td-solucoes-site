@@ -1,0 +1,99 @@
+import { expect, test } from '@playwright/test';
+import {
+  abrirNoTema,
+  alvosMenoresQue44,
+  temRolagemLateral,
+  textosMenoresQue14,
+  violacoesGraves,
+} from './apoio/medidas';
+
+const SLUGS = [
+  'gestao-logistica-operacional',
+  'gestao-administrativa-financeira',
+  'gestao-documental',
+  'treinamentos-capacitacao',
+];
+
+test('as 4 páginas de serviço têm H1, título, descrição e canonical diferentes, no HTML estático', async ({
+  request,
+}) => {
+  const vistos = { h1: new Set<string>(), titulo: new Set<string>(), descricao: new Set<string>() };
+  for (const slug of SLUGS) {
+    const html = await (await request.get(`/servicos/${slug}`)).text();
+    const h1 = html.match(/<h1[^>]*>\s*([^<]+?)\s*</)?.[1] ?? '';
+    const titulo = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const descricao = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+
+    expect(html).toContain(
+      `<link rel="canonical" href="https://tdsolucoeslogisticas.com.br/servicos/${slug}">`,
+    );
+    for (const [chave, valor] of [
+      ['h1', h1],
+      ['titulo', titulo],
+      ['descricao', descricao],
+    ] as const) {
+      expect(valor, `${slug} sem ${chave}`).not.toBe('');
+      expect(vistos[chave].has(valor), `${chave} repetido: ${valor}`).toBe(false);
+      vistos[chave].add(valor);
+    }
+  }
+});
+
+test('a página inicial leva a cada serviço por clique', async ({ page }) => {
+  for (const slug of SLUGS) {
+    await page.goto('/');
+    await page.locator(`#solucoes a[href="/servicos/${slug}"]`).click();
+
+    await expect(page).toHaveURL(new RegExp(`/servicos/${slug}$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  }
+});
+
+test('a política é alcançada por clique no rodapé e no formulário', async ({ page }) => {
+  await page.goto('/');
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'Política de privacidade' })
+    .click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidade');
+
+  await page.goto('/');
+  await page.locator('#contato').getByRole('link', { name: 'Política de privacidade' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Política de privacidade');
+});
+
+for (const caminho of ['/pagina-que-nao-existe', '/servicos/nao-existe']) {
+  test(`${caminho} responde 404 com a página não encontrada`, async ({ page, request }) => {
+    const resposta = await request.get(caminho);
+    expect(resposta.status()).toBe(404);
+    const html = await resposta.text();
+    expect(html).toContain('Página não encontrada');
+    // O 404.html estático já pede para não indexar, antes de qualquer JavaScript.
+    expect(html).toContain('<meta name="robots" content="noindex">');
+
+    await page.goto(caminho);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página não encontrada');
+    await page.getByRole('link', { name: 'Voltar para a página inicial' }).click();
+    await expect(page).toHaveURL(/\/$/);
+  });
+}
+
+const PAGINAS = [`/servicos/${SLUGS[2]}`, '/politica-de-privacidade', '/pagina-que-nao-existe'];
+
+for (const tema of ['light', 'dark'] as const) {
+  for (const largura of [320, 390]) {
+    for (const caminho of PAGINAS) {
+      test(`${caminho}, tema ${tema}, ${largura} px: texto ≥ 14 px, alvos ≥ 44 px, sem rolagem lateral, axe`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: largura, height: 844 });
+        await abrirNoTema(page, caminho, tema);
+
+        expect(await textosMenoresQue14(page)).toEqual([]);
+        expect(await alvosMenoresQue44(page)).toEqual([]);
+        expect(await temRolagemLateral(page)).toBe(false);
+        expect(await violacoesGraves(page)).toEqual([]);
+      });
+    }
+  }
+}

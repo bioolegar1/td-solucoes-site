@@ -1,7 +1,8 @@
 import { Servico } from './tipos';
 
 // Títulos e itens de `original/index.html:637-673`, sem mudar o texto.
-// As descrições de SEO juntam esses itens em uma frase. REVISAR COM A TD.
+// As descrições de SEO juntam esses itens em uma frase, e o "como funciona" é rascunho sem número,
+// cliente nem prazo. REVISAR COM A TD.
 export const SERVICOS: readonly Servico[] = [
   {
     slug: 'gestao-logistica-operacional',
@@ -11,6 +12,11 @@ export const SERVICOS: readonly Servico[] = [
       'Monitoramento de viagens, motoristas, prazos e clientes',
       'Controle de frota e desempenho operacional',
       'Apoio à manutenção preventiva e corretiva',
+    ],
+    comoFunciona: [
+      'Conversa inicial sobre a rotina de coletas, entregas e viagens',
+      'Organização do agendamento e do monitoramento de viagens, motoristas e prazos',
+      'Acompanhamento do desempenho da frota e da manutenção, com ajustes',
     ],
     seo: {
       titulo: 'Gestão logística e operacional',
@@ -24,6 +30,11 @@ export const SERVICOS: readonly Servico[] = [
     itens: [
       'Controle de despesas operacionais',
       'Organização documental e comprovações de viagens',
+    ],
+    comoFunciona: [
+      'Conversa inicial sobre as despesas e a documentação das viagens',
+      'Organização do controle de despesas operacionais e das comprovações',
+      'Acompanhamento dos números para decidir com mais segurança',
     ],
     seo: {
       titulo: 'Gestão administrativa e financeira',
@@ -39,6 +50,11 @@ export const SERVICOS: readonly Servico[] = [
       'Controle de documentos de motoristas e veículos',
       'Apoio à contratação e regularização de transportadores agregados',
     ],
+    comoFunciona: [
+      'Conversa inicial sobre a emissão e a conferência dos documentos',
+      'Organização do CT-e, do MDF-e e dos documentos de motoristas e veículos',
+      'Acompanhamento das pendências, inclusive dos transportadores agregados',
+    ],
     seo: {
       titulo: 'Gestão documental: CT-e, MDF-e e agregados',
       descricao:
@@ -53,6 +69,11 @@ export const SERVICOS: readonly Servico[] = [
       'Treinamento em processos e rotinas padronizadas',
       'Boas práticas de segurança e conformidade',
       'Integração de novos colaboradores e agregados',
+    ],
+    comoFunciona: [
+      'Conversa inicial sobre a equipe e as rotinas que precisam de padrão',
+      'Treinamento de motoristas e da equipe operacional nos processos combinados',
+      'Acompanhamento da integração de novos colaboradores e agregados',
     ],
     seo: {
       titulo: 'Treinamentos e capacitação para transportadoras',

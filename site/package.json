@@ -5,7 +5,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/pos-build.mjs",
     "serve:local": "node scripts/servidor-local.mjs",
     "test": "ng test",
     "test:api": "vitest run --config vitest.api.config.ts",

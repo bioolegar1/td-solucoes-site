@@ -3,7 +3,7 @@ import { servicoPorSlug } from '../conteudo/servicos';
 
 /** De onde saiu o clique; vira o parâmetro `origem` do evento de métricas na tarefa 9.0. */
 export type OrigemWhatsapp =
-  'fab' | 'topo' | 'simulador' | 'contato' | 'rodape' | `servico:${string}`;
+  'fab' | 'topo' | 'simulador' | 'contato' | 'rodape' | 'nao-encontrada' | `servico:${string}`;
 
 // `original/index.html:937`.
 const MENSAGEM_PADRAO =

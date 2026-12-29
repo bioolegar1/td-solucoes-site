@@ -1,0 +1,44 @@
+@if (pagina(); as p) {
+  <div class="envoltorio pagina servico">
+    <p class="servico__rotulo">Serviço</p>
+    <h1 class="servico__titulo">{{ p.servico.titulo }}</h1>
+
+    @if (p.dor; as dor) {
+      <section class="servico__bloco">
+        <app-section-header rotulo="O problema" [titulo]="dor.titulo" [subtitulo]="dor.texto" />
+      </section>
+    }
+
+    <section class="servico__bloco">
+      <app-section-header rotulo="O que a TD faz" titulo="Na prática" />
+      <app-card variante="destaque">
+        <ul class="servico__itens">
+          @for (item of p.servico.itens; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </app-card>
+    </section>
+
+    <section class="servico__bloco">
+      <app-section-header rotulo="Como funciona" titulo="Do primeiro contato ao acompanhamento" />
+      <ol class="servico__passos">
+        @for (passo of p.servico.comoFunciona; track passo) {
+          <li>{{ passo }}</li>
+        }
+      </ol>
+    </section>
+
+    <section class="servico__bloco servico__contato">
+      <h2>Quer isso na sua operação?</h2>
+      <div class="servico__acoes">
+        <a class="botao botao--whatsapp" [href]="p.whatsapp" target="_blank" rel="noopener">
+          Falar sobre este serviço<span class="so-leitor"> (abre o WhatsApp em nova aba)</span>
+        </a>
+        <a class="botao botao--secundario" routerLink="/" fragment="contato">Mandar mensagem</a>
+      </div>
+    </section>
+  </div>
+} @else {
+  <app-nao-encontrada-page />
+}

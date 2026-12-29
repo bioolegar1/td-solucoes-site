@@ -42,11 +42,11 @@ Atende F7 (RF7.1–RF7.3) e RF8.1.
 
 ## Subtarefas
 
-- [ ] 8.1 Completar o modelo `Servico` e `conteudo/servicos.ts` com os campos novos.
-- [ ] 8.2 Criar a `ServicoPage`.
-- [ ] 8.3 Criar a `PoliticaPage`.
-- [ ] 8.4 Criar a `NaoEncontradaPage` e ajustar o 404 no `vercel.json`.
-- [ ] 8.5 Escrever os testes e o relatório `8_task_relatorio.md`, com a lista de textos a revisar pela TD.
+- [x] 8.1 Completar o modelo `Servico` e `conteudo/servicos.ts` com os campos novos.
+- [x] 8.2 Criar a `ServicoPage`.
+- [x] 8.3 Criar a `PoliticaPage`.
+- [x] 8.4 Criar a `NaoEncontradaPage` e ajustar o 404 no `vercel.json`.
+- [x] 8.5 Escrever os testes e o relatório `8_task_relatorio.md`, com a lista de textos a revisar pela TD.
 
 ## Detalhes de Implementação
 
@@ -58,9 +58,9 @@ Ver techspec.md, **Rotas** (`getPrerenderParams`) e **Services** (`SeoService`);
 
 ### Frontend (se aplicável)
 
-- [ ] Modificar o model `Servico`
-- [ ] Criar `features/servico/`, `features/politica/` e `features/nao-encontrada/`
-- [ ] Ajustar o `vercel.json` (404)
+- [x] Modificar o model `Servico`
+- [x] Criar `features/servico/`, `features/politica/` e `features/nao-encontrada/`
+- [x] Ajustar o `vercel.json` (404)
 
 ## Critérios de Sucesso
 
@@ -78,12 +78,12 @@ Ver techspec.md, **Rotas** (`getPrerenderParams`) e **Services** (`SeoService`);
 
 ### Frontend
 
-- [ ] `servico.page.spec.ts`: slug válido mostra o serviço; slug inválido leva para a 404
-- [ ] `politica.page.spec.ts`: contém os nomes dos 4 destinatários e os dados de `empresa.ts`
+- [x] `servico.page.spec.ts`: slug válido mostra o serviço; slug inválido leva para a 404
+- [x] `politica.page.spec.ts`: contém os nomes dos 4 destinatários e os dados de `empresa.ts`
 
 ### Integração
 
-- [ ] `e2e/paginas.spec.ts`:
+- [x] `e2e/paginas.spec.ts`:
   - 4 páginas de serviço com títulos únicos;
   - política alcançada **por clique** no rodapé e no formulário;
   - 404 ao digitar URL inexistente;

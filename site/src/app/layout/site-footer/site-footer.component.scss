@@ -61,3 +61,11 @@
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   }
 }
+
+// Slogan como `.slog` do site antigo (`original/index.html:245`).
+.rodape__slogan {
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--cor-destaque-texto);
+}

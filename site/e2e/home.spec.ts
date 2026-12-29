@@ -388,3 +388,30 @@ for (const largura of [768, 1280]) {
       for (const c of caixas) expect(Math.abs(c.y - caixas[0].y)).toBeLessThanOrEqual(1);
   });
 }
+
+// Tipografia do site antigo (pedido do usuário): títulos de seção como `.htitle`
+// (`original/index.html:140`), botões como `.btn` (`:59-61`) e slogan do rodapé como `.slog` (`:245`).
+test('a tipografia segue o site antigo: títulos, botões e slogan', async ({ page }) => {
+  await page.goto('/');
+  const titulo = await page.locator('#desafio h2').evaluate((e) => {
+    const s = getComputedStyle(e);
+    return { fonte: s.fontFamily, peso: s.fontWeight, caixa: s.textTransform };
+  });
+  expect(titulo.fonte).toContain('Archivo');
+  expect(titulo.peso).toBe('900');
+  expect(titulo.caixa).toBe('uppercase');
+
+  const botao = await page
+    .locator('#topo .botao')
+    .first()
+    .evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+  expect(botao).toBeGreaterThanOrEqual(15.5);
+
+  const slogan = await page.locator('.rodape__slogan').evaluate((e) => {
+    const s = getComputedStyle(e);
+    return { fonte: s.fontFamily, estilo: s.fontStyle, peso: s.fontWeight };
+  });
+  expect(slogan.fonte).toContain('Archivo');
+  expect(slogan.estilo).toBe('italic');
+  expect(slogan.peso).toBe('700');
+});

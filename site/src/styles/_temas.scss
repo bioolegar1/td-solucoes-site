@@ -17,6 +17,9 @@
   // Borda do card de destaque: o dourado `#f6b50c` dá 1,82:1 no branco; este tom dá 5,65:1.
   --cor-borda-destaque: #8a5f00;
   --cor-foco: #8a5f00;
+  // Erro: o vermelho do formulário antigo (`original/index.html:373`, rgb(224, 86, 74)) dá 3,75:1 no
+  // branco; este tom mais escuro do mesmo vermelho dá 6,66:1.
+  --cor-erro: #a8322a;
   --cor-whatsapp: #25d366;
   // Texto branco sobre o verde dá 1,98:1; o azul-marinho dá 9,42:1.
   --cor-sobre-whatsapp: #061227;
@@ -37,6 +40,8 @@
   --cor-borda-forte: #8ba0bf;
   --cor-borda-destaque: #f6b50c;
   --cor-foco: #ffd45e;
+  // Texto de erro do formulário antigo no escuro (`original/index.html:373`).
+  --cor-erro: #ffb3ab;
   --cor-whatsapp: #25d366;
   --cor-sobre-whatsapp: #061227;
   --sombra-card: 0 30px 70px -30px rgba(0, 0, 0, 0.7);

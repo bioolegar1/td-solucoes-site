@@ -34,6 +34,8 @@ export function alvosMenoresQue44(page: Page) {
     for (const el of document.querySelectorAll<HTMLElement>(
       'a[href], button, input:not([type=hidden]), select, textarea, [role=button]',
     )) {
+      // Dentro de `aria-hidden` (como o campo armadilha do formulário) não é alvo de ninguém.
+      if (el.closest('[aria-hidden="true"]')) continue;
       const r = el.getBoundingClientRect();
       const estilo = getComputedStyle(el);
       if (r.width <= 1 || r.height <= 1 || estilo.visibility === 'hidden') continue;

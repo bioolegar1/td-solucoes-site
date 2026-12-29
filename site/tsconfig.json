@@ -12,7 +12,12 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    // A função em `api/` importa com `.ts` (o Node 24 roda TypeScript direto e exige a extensão), e o
+    // formulário importa o tipo dela. `rewriteRelativeImportExtensions` é o que o TypeScript exige para
+    // aceitar essa extensão quando há emissão (o Angular emite).
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

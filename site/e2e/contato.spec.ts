@@ -1,0 +1,176 @@
+import { expect, test, type Page } from '@playwright/test';
+import {
+  abrirNoTema,
+  alvosMenoresQue44,
+  textosMenoresQue14,
+  violacoesGraves,
+} from './apoio/medidas';
+
+// API falsa: nenhum teste chama o Resend. Conta as requisições e responde com o status pedido.
+async function apiFalsa(page: Page, status: number, atrasoMs = 0) {
+  const pedidos: unknown[] = [];
+  await page.route('**/api/contato', async (rota) => {
+    pedidos.push(rota.request().postDataJSON());
+    if (atrasoMs) await new Promise((fim) => setTimeout(fim, atrasoMs));
+    await rota.fulfill({
+      status,
+      contentType: 'application/json',
+      body: JSON.stringify(status === 200 ? { ok: true } : { erro: 'x' }),
+    });
+  });
+  return pedidos;
+}
+
+async function preencher(page: Page) {
+  const form = page.locator('#contato form');
+  await form.getByLabel('Nome').fill('Ana Souza');
+  await form.getByLabel('E-mail').fill('ana@exemplo.com');
+  await form.getByLabel('Assunto').selectOption({ label: 'Gestão documental (CT-e / MDF-e)' });
+  await form.getByLabel('Mensagem').fill('Quero entender como organizar o CT-e da frota.');
+}
+
+const status = (page: Page) => page.locator('#contato [role=status]');
+
+for (const [codigo, texto, temWhatsapp] of [
+  [200, 'Mensagem enviada!', false],
+  [400, 'Não conseguimos validar os dados', true],
+  [429, 'Muitos envios agora.', true],
+  [500, 'Não deu para enviar agora.', true],
+] as const) {
+  test(`API respondendo ${codigo}: mostra "${texto}"`, async ({ page }) => {
+    const pedidos = await apiFalsa(page, codigo);
+    await page.goto('/');
+    await preencher(page);
+
+    await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+
+    await expect(status(page)).toContainText(texto);
+    await expect(status(page).getByRole('link', { name: /WhatsApp/ })).toHaveCount(
+      temWhatsapp ? 1 : 0,
+    );
+    expect(pedidos).toHaveLength(1);
+    expect(pedidos[0]).toMatchObject({
+      nome: 'Ana Souza',
+      email: 'ana@exemplo.com',
+      assunto: 'documental',
+      website: '',
+    });
+  });
+}
+
+test('clique duplo no botão gera uma requisição só', async ({ page }) => {
+  const pedidos = await apiFalsa(page, 200, 500);
+  await page.goto('/');
+  await preencher(page);
+
+  await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).dblclick();
+
+  await expect(page.locator('#contato').getByRole('button', { name: 'Enviando…' })).toBeDisabled();
+  await expect(status(page)).toContainText('Mensagem enviada!');
+  expect(pedidos).toHaveLength(1);
+});
+
+test('dá para preencher e enviar só pelo teclado', async ({ page }) => {
+  const pedidos = await apiFalsa(page, 200);
+  await page.goto('/');
+  const form = page.locator('#contato form');
+
+  await form.getByLabel('Nome').focus();
+  await page.keyboard.type('Ana Souza');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('Transportes Exemplo');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('ana@exemplo.com');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('Mensagem escrita só pelo teclado.');
+  await page.keyboard.press('Tab');
+  await expect(form.getByRole('button', { name: 'Enviar mensagem' })).toBeFocused();
+  await page.keyboard.press('Enter');
+
+  await expect(status(page)).toContainText('Mensagem enviada!');
+  expect(pedidos).toHaveLength(1);
+});
+
+test('enviar vazio não chama a API e leva o foco ao primeiro campo com erro', async ({ page }) => {
+  const pedidos = await apiFalsa(page, 200);
+  await page.goto('/');
+
+  await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+
+  await expect(page.locator('#contato-nome')).toBeFocused();
+  await expect(page.locator('#contato-nome')).toHaveAccessibleDescription('Informe seu nome.');
+  expect(pedidos).toHaveLength(0);
+});
+
+test('o link da política de privacidade fica junto do envio e leva à página', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#contato').getByRole('link', { name: 'Política de privacidade' }).click();
+
+  await expect(page).toHaveURL(/\/politica-de-privacidade$/);
+});
+
+for (const tema of ['light', 'dark'] as const) {
+  test(`tema ${tema} a 320 px: campos com 44 px e texto ≥ 16 px, alvos ≥ 44 px, axe sem violação grave`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    await abrirNoTema(page, '/', tema);
+    // Mostra os erros, para medi-los também.
+    await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+
+    const campos = await page
+      .locator('#contato input:not([name=website]), #contato select, #contato textarea')
+      .evaluateAll((els) =>
+        els.map((e) => ({
+          h: e.getBoundingClientRect().height,
+          fonte: parseFloat(getComputedStyle(e).fontSize),
+        })),
+      );
+    expect(campos).toHaveLength(6);
+    for (const c of campos) {
+      expect(c.h).toBeGreaterThanOrEqual(44);
+      expect(c.fonte).toBeGreaterThanOrEqual(16);
+    }
+    expect(await alvosMenoresQue44(page)).toEqual([]);
+    expect(await textosMenoresQue14(page)).toEqual([]);
+    expect(await violacoesGraves(page)).toEqual([]);
+  });
+}
+
+for (const tema of ['light', 'dark'] as const) {
+  for (const codigo of [400, 429, 500]) {
+    test(`tema ${tema}, com o resultado da resposta ${codigo} na tela: alvos ≥ 44 px e axe sem violação grave`, async ({
+      page,
+    }) => {
+      await apiFalsa(page, codigo);
+      await page.setViewportSize({ width: 320, height: 844 });
+      await abrirNoTema(page, '/', tema);
+      await preencher(page);
+      await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+      await expect(status(page).getByRole('link', { name: /WhatsApp/ })).toBeVisible();
+
+      expect(await alvosMenoresQue44(page)).toEqual([]);
+      expect(await violacoesGraves(page)).toEqual([]);
+    });
+  }
+}
+
+test('no navegador, decorridoMs conta desde que a seção apareceu (ramo do IntersectionObserver)', async ({
+  page,
+}) => {
+  const pedidos = await apiFalsa(page, 200);
+  await page.goto('/');
+  await page.locator('#contato').scrollIntoViewIfNeeded();
+  // Mais que os 3 s da armadilha: com o início marcado, o envio não pode cair nela.
+  await page.waitForTimeout(3_200);
+  await preencher(page);
+
+  await page.locator('#contato').getByRole('button', { name: 'Enviar mensagem' }).click();
+
+  await expect(status(page)).toContainText('Mensagem enviada!');
+  const { decorridoMs } = pedidos[0] as { decorridoMs: number };
+  expect(decorridoMs).toBeGreaterThanOrEqual(3_000);
+  expect(decorridoMs).toBeLessThan(60_000);
+});

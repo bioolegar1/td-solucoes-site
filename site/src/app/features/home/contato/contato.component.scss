@@ -1,0 +1,128 @@
+.contato {
+  display: grid;
+  gap: var(--espaco-5);
+
+  &__pontos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-5);
+    margin-top: calc(-1 * var(--espaco-3));
+    padding-left: var(--espaco-5);
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+}
+
+.formulario {
+  display: grid;
+  gap: var(--espaco-3);
+
+  &__linha {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+
+  // Armadilha para robôs: fora da tela e fora do alcance do teclado.
+  &__armadilha {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  &__envio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-3) var(--espaco-5);
+    margin-top: var(--espaco-2);
+  }
+
+  &__politica {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    font-size: var(--texto-pequeno);
+    color: var(--cor-texto);
+    text-underline-offset: 3px;
+  }
+}
+
+.campo {
+  display: grid;
+  gap: var(--espaco-1);
+
+  label {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-texto-suave);
+  }
+
+  &__obrigatorio {
+    font-weight: 400;
+  }
+
+  // 16 px no texto evita o zoom automático do iOS; 44 px de altura para o toque.
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: var(--alvo-minimo);
+    padding: var(--espaco-2) var(--espaco-3);
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: var(--raio-pequeno);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--texto-normal);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--cor-erro);
+    border-width: 2px;
+  }
+
+  &__erro {
+    font-size: var(--texto-pequeno);
+    font-weight: 600;
+    color: var(--cor-erro);
+  }
+}
+
+.resultado {
+  font-weight: 600;
+
+  &--ok {
+    color: var(--cor-texto);
+  }
+
+  &--erro {
+    color: var(--cor-erro);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--alvo-minimo);
+    color: inherit;
+  }
+}
+
+@media (min-width: 640px) {
+  .formulario__linha {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contato {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+  }
+}

@@ -1,11 +1,10 @@
-import { contatoSchema } from './_lib/contato.schema.ts';
+import { contatoSchema, TEMPO_MINIMO_MS } from './_lib/contato.schema.ts';
 import { criarClienteResend, enviarContato, type ClienteEmail } from './_lib/enviar-contato.ts';
 
 // Função da Vercel que recebe o formulário de contato (techspec, seção Controllers). Os demais
 // métodos recebem 405, porque só `POST` é exportado.
 
 const LIMITE_CORPO = 10 * 1024;
-const TEMPO_MINIMO_MS = 3000;
 
 export interface Dependencias {
   cliente: (chave: string) => ClienteEmail;

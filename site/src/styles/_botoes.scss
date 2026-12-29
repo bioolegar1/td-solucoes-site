@@ -29,3 +29,17 @@
     }
   }
 }
+
+// Ação principal fora do WhatsApp (envio do formulário): dourado da marca.
+.botao--principal {
+  border: none;
+  background: var(--cor-destaque);
+  color: var(--cor-sobre-destaque);
+  cursor: pointer;
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}

@@ -3,7 +3,6 @@
   "compilerOptions": {
     "strict": true,
     "noEmit": true,
-    "allowImportingTsExtensions": true,
     "types": ["node"]
   },
   "include": ["api/**/*.ts", "vitest.api.config.ts"]

@@ -139,6 +139,8 @@ const PARES: [frente: string, fundo: string, minimo: number][] = [
   ['--cor-borda-forte', '--cor-fundo-alt', 3],
   ['--cor-borda-destaque', '--cor-superficie', 3],
   ['--cor-borda-destaque', '--cor-fundo', 3],
+  ['--cor-erro', '--cor-superficie', 4.5],
+  ['--cor-erro', '--cor-fundo', 4.5],
   ['--cor-foco', '--cor-fundo', 3],
   ['--cor-foco', '--cor-superficie', 3],
   ['--cor-foco', '--cor-fundo-alt', 3],

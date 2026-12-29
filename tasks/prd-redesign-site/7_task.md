@@ -29,9 +29,9 @@ aparece como alternativa. Atende RF2.4, RF2.5 e RF8.2.
 
 ## Subtarefas
 
-- [ ] 7.1 Criar o `ContatoService` e os testes.
-- [ ] 7.2 Criar o `ContatoComponent` (formulário, estados e acessibilidade) e encaixá-lo na `HomePage`.
-- [ ] 7.3 Escrever o E2E com `page.route('**/api/contato')` falso e o relatório `7_task_relatorio.md`.
+- [x] 7.1 Criar o `ContatoService` e os testes.
+- [x] 7.2 Criar o `ContatoComponent` (formulário, estados e acessibilidade) e encaixá-lo na `HomePage`.
+- [x] 7.3 Escrever o E2E com `page.route('**/api/contato')` falso e o relatório `7_task_relatorio.md`.
 
 ## Detalhes de Implementação
 
@@ -44,9 +44,9 @@ tokens. Aplicar a checklist da `ui-ux-pro-max` (formulário: rótulos, erros, fo
 
 ### Frontend (se aplicável)
 
-- [ ] Criar o `ContatoService`
-- [ ] Criar `features/home/contato/`
-- [ ] Estilização nos dois temas
+- [x] Criar o `ContatoService`
+- [x] Criar `features/home/contato/`
+- [x] Estilização nos dois temas
 
 ## Critérios de Sucesso
 
@@ -64,9 +64,9 @@ tokens. Aplicar a checklist da `ui-ux-pro-max` (formulário: rótulos, erros, fo
 
 ### Frontend
 
-- [ ] `contato.service.spec.ts` (com `HttpTestingController`): 200 dá `enviado`, 400 dá `invalido`, 429 dá `limite`
+- [x] `contato.service.spec.ts` (com `HttpTestingController`): 200 dá `enviado`, 400 dá `invalido`, 429 dá `limite`
   e 500 dá `erro`
-- [ ] `contato.component.spec.ts`:
+- [x] `contato.component.spec.ts`:
   - obrigatórios bloqueiam o envio;
   - foco no primeiro erro;
   - botão bloqueado durante o envio;
@@ -74,7 +74,7 @@ tokens. Aplicar a checklist da `ui-ux-pro-max` (formulário: rótulos, erros, fo
 
 ### Integração
 
-- [ ] `e2e/contato.spec.ts`:
+- [x] `e2e/contato.spec.ts`:
   - 4 estados com rota falsa;
   - clique duplo com 1 requisição;
   - link da política presente;

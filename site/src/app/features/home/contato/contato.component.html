@@ -1,0 +1,182 @@
+<div class="envoltorio contato">
+  <div class="contato__intro">
+    <app-section-header
+      [numerada]="true"
+      rotulo="Vamos conversar"
+      titulo="Pronto pra melhorar sua operação?"
+      subtitulo="Conte um pouco sobre a sua operação. A gente entende o seu cenário e mostra onde dá pra ganhar eficiência e reduzir custo — sem compromisso."
+    />
+    <ul class="contato__pontos">
+      @if (prazo) {
+        <li>Resposta em até {{ prazo }}</li>
+      }
+      <li>Diagnóstico inicial gratuito</li>
+    </ul>
+  </div>
+
+  <app-card>
+    <form class="formulario" [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+      <div class="formulario__linha">
+        <div class="campo">
+          <label for="contato-nome"
+            >Nome <span class="campo__obrigatorio">(obrigatório)</span></label
+          >
+          <input
+            id="contato-nome"
+            aria-required="true"
+            type="text"
+            formControlName="nome"
+            autocomplete="name"
+            placeholder="Seu nome"
+            [attr.aria-invalid]="erro('nome') ? 'true' : null"
+            [attr.aria-describedby]="erro('nome') ? 'contato-nome-erro' : null"
+          />
+          @if (erro('nome'); as mensagem) {
+            <p class="campo__erro" id="contato-nome-erro">{{ mensagem }}</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="contato-empresa">Empresa</label>
+          <input
+            id="contato-empresa"
+            type="text"
+            formControlName="empresa"
+            autocomplete="organization"
+            placeholder="Nome da empresa"
+            [attr.aria-invalid]="erro('empresa') ? 'true' : null"
+            [attr.aria-describedby]="erro('empresa') ? 'contato-empresa-erro' : null"
+          />
+          @if (erro('empresa'); as mensagem) {
+            <p class="campo__erro" id="contato-empresa-erro">{{ mensagem }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="formulario__linha">
+        <div class="campo">
+          <label for="contato-email"
+            >E-mail <span class="campo__obrigatorio">(obrigatório)</span></label
+          >
+          <input
+            id="contato-email"
+            aria-required="true"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="voce@empresa.com"
+            [attr.aria-invalid]="erro('email') ? 'true' : null"
+            [attr.aria-describedby]="erro('email') ? 'contato-email-erro' : null"
+          />
+          @if (erro('email'); as mensagem) {
+            <p class="campo__erro" id="contato-email-erro">{{ mensagem }}</p>
+          }
+        </div>
+        <div class="campo">
+          <label for="contato-telefone">WhatsApp / Telefone</label>
+          <input
+            id="contato-telefone"
+            type="tel"
+            formControlName="telefone"
+            autocomplete="tel"
+            placeholder="(00) 00000-0000"
+            [attr.aria-invalid]="erro('telefone') ? 'true' : null"
+            [attr.aria-describedby]="erro('telefone') ? 'contato-telefone-erro' : null"
+          />
+          @if (erro('telefone'); as mensagem) {
+            <p class="campo__erro" id="contato-telefone-erro">{{ mensagem }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="contato-assunto">Assunto</label>
+        <select id="contato-assunto" formControlName="assunto">
+          @for (a of assuntos; track a.valor) {
+            <option [value]="a.valor">{{ a.rotulo }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="contato-mensagem"
+          >Mensagem <span class="campo__obrigatorio">(obrigatório)</span></label
+        >
+        <textarea
+          id="contato-mensagem"
+          aria-required="true"
+          formControlName="mensagem"
+          rows="4"
+          placeholder="Conte rapidamente sobre a sua frota e o que você precisa..."
+          [attr.aria-invalid]="erro('mensagem') ? 'true' : null"
+          [attr.aria-describedby]="erro('mensagem') ? 'contato-mensagem-erro' : null"
+        ></textarea>
+        @if (erro('mensagem'); as mensagem) {
+          <p class="campo__erro" id="contato-mensagem-erro">{{ mensagem }}</p>
+        }
+      </div>
+
+      <div class="formulario__armadilha" aria-hidden="true">
+        <label for="contato-website">Não preencha este campo</label>
+        <input
+          id="contato-website"
+          name="website"
+          type="text"
+          formControlName="website"
+          tabindex="-1"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="formulario__envio">
+        <button
+          type="submit"
+          class="botao botao--principal"
+          [attr.aria-disabled]="enviando() ? 'true' : null"
+        >
+          {{ enviando() ? 'Enviando…' : 'Enviar mensagem' }}
+        </button>
+        <a class="formulario__politica" routerLink="/politica-de-privacidade"
+          >Política de privacidade</a
+        >
+      </div>
+
+      <div class="formulario__resultado" role="status" aria-live="polite">
+        @switch (estado()) {
+          @case ('enviado') {
+            <p class="resultado resultado--ok">
+              Mensagem enviada! A equipe da TD vai responder pelo e-mail que você informou.
+            </p>
+          }
+          @case ('incompleto') {
+            <p class="resultado resultado--erro">Confira os campos destacados.</p>
+          }
+          @case ('invalido') {
+            <p class="resultado resultado--erro">
+              Não conseguimos validar os dados. Confira o que foi preenchido ou
+              <a [href]="whatsapp" target="_blank" rel="noopener"
+                >fale com a gente pelo WhatsApp<span class="so-leitor"> (abre em nova aba)</span></a
+              >.
+            </p>
+          }
+          @case ('limite') {
+            <p class="resultado resultado--erro">
+              Muitos envios agora.
+              <a [href]="whatsapp" target="_blank" rel="noopener"
+                >Fale com a gente pelo WhatsApp<span class="so-leitor"> (abre em nova aba)</span></a
+              >.
+            </p>
+          }
+          @case ('erro') {
+            <p class="resultado resultado--erro">
+              Não deu para enviar agora.
+              <a [href]="whatsapp" target="_blank" rel="noopener"
+                >Fale com a gente pelo WhatsApp<span class="so-leitor"> (abre em nova aba)</span></a
+              >.
+            </p>
+          }
+        }
+      </div>
+    </form>
+  </app-card>
+</div>

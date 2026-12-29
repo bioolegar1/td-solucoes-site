@@ -46,12 +46,16 @@
     overflow: hidden;
   }
 
+  // Botão de enviar na largura toda do card, com a política embaixo (pedido do usuário).
   &__envio {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espaco-3) var(--espaco-5);
+    display: grid;
+    justify-items: center;
+    gap: var(--espaco-1);
     margin-top: var(--espaco-2);
+
+    .botao {
+      width: 100%;
+    }
   }
 
   &__politica {
@@ -87,11 +91,26 @@
     min-height: var(--alvo-minimo);
     padding: var(--espaco-2) var(--espaco-3);
     border: 1px solid var(--cor-borda-forte);
-    border-radius: var(--raio-pequeno);
-    background: var(--cor-superficie);
+    // Cantos e fundo do formulário do site antigo (`original/index.html:365`, `:471-473`).
+    border-radius: var(--raio-medio);
+    background: var(--cor-quadro);
     color: var(--cor-texto);
     font: inherit;
     font-size: var(--texto-normal);
+    transition:
+      border-color var(--duracao-rapida) var(--curva-padrao),
+      background-color var(--duracao-rapida) var(--curva-padrao),
+      box-shadow var(--duracao-rapida) var(--curva-padrao);
+
+    // Foco como no site antigo (`:366`, `:474-476`, pedido do usuário): borda de 1 px dourada e fundo
+    // mais claro, sem o contorno grosso global. O halo suave mantém o foco visível pelo teclado.
+    &:focus,
+    &:focus-visible {
+      outline: none;
+      border-color: var(--cor-borda-destaque);
+      background: var(--cor-superficie);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-borda-destaque) 22%, transparent);
+    }
   }
 
   textarea {

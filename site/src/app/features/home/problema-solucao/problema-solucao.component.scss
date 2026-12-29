@@ -14,7 +14,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--espaco-2);
+  gap: var(--espaco-1);
 
   &__cabeca {
     display: flex;
@@ -47,10 +47,10 @@
     color: var(--cor-texto-suave);
   }
 
-  // Pé do card: linha fina e preso embaixo, para alinhar entre os cards da mesma linha.
+  // Pé do card como botão suave (pedido do usuário): barra na largura toda do card, de fundo levemente
+  // dourado, reta em cima e arredondada embaixo, acompanhando o card. Presa embaixo, alinha entre os cards.
   &__frente {
-    margin-top: auto;
-    border-top: 1px solid var(--cor-borda);
+    margin: auto calc(-1 * var(--espaco-4)) calc(-1 * var(--espaco-4));
   }
 
   &__link {
@@ -59,10 +59,14 @@
     justify-content: space-between;
     gap: var(--espaco-2);
     min-height: var(--alvo-minimo);
+    padding: var(--espaco-2) var(--espaco-4);
+    border-radius: 0 0 var(--raio-grande) var(--raio-grande);
+    background: color-mix(in srgb, var(--cor-destaque) 14%, var(--cor-superficie));
     font-size: var(--texto-pequeno);
     font-weight: 700;
     color: var(--cor-texto);
     text-decoration: none;
+    transition: background-color var(--duracao-rapida) var(--curva-padrao);
 
     &::after {
       content: '→' / '';
@@ -70,8 +74,7 @@
     }
 
     &:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      background: color-mix(in srgb, var(--cor-destaque) 26%, var(--cor-superficie));
     }
   }
 }
@@ -79,6 +82,22 @@
 @media (min-width: 640px) {
   .dores {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  // Com cards lado a lado, alguns nomes de frente quebram em 2 linhas: todo botão do pé reserva
+  // 2 linhas, para ficarem da mesma altura e alinhados (pedido do usuário).
+  .dor__link {
+    min-height: calc(2lh + 2 * var(--espaco-2));
+  }
+}
+
+@media (min-width: 768px) {
+  .dor__frente {
+    margin: auto calc(-1 * var(--espaco-5)) calc(-1 * var(--espaco-5));
+  }
+
+  .dor__link {
+    padding-inline: var(--espaco-5);
   }
 }
 

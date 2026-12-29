@@ -83,14 +83,24 @@ blockquote {
     }
   }
 
+  // Formação em etiquetas discretas, como as "tags" do site antigo (`original/index.html:212-213`,
+  // `:463`), em vez de texto corrido (pedido do usuário).
   &__formacao {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espaco-1) var(--espaco-3);
-    margin-top: var(--espaco-2);
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-3);
     list-style: none;
-    font-size: var(--texto-pequeno);
-    color: var(--cor-texto-suave);
+
+    li {
+      padding: var(--espaco-1) var(--espaco-3);
+      border: 1px solid var(--cor-borda);
+      border-radius: 999px;
+      background: var(--cor-quadro);
+      font-size: var(--texto-pequeno);
+      font-weight: 600;
+      color: var(--cor-texto-suave);
+    }
   }
 }
 

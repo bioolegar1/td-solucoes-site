@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 /**
  * Faixa de números do site antigo (`original/index.html:678-690`, estilo `:178-185`), de volta a pedido
  * do usuário (29/12/2026) e corrigida por ele: 4 frentes (o site lista 4, e o original dizia 3),
- * 100% sob medida e especialistas dedicados, sem quantidade. O "24/7" saiu até a TD confirmar.
+ * 24/7 (confirmado pelo usuário), 100% sob medida e especialistas dedicados, sem quantidade.
  */
 @Component({
   selector: 'app-numeros',
@@ -14,6 +14,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <li class="numeros__item">
           <span class="numeros__valor">4</span>
           <span class="numeros__rotulo">Frentes de gestão</span>
+        </li>
+        <li class="numeros__item">
+          <span class="numeros__valor">24<span class="numeros__unidade">/7</span></span>
+          <span class="numeros__rotulo">Acompanhamento da operação</span>
         </li>
         <li class="numeros__item">
           <span class="numeros__valor">100<span class="numeros__unidade">%</span></span>
@@ -38,7 +42,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      padding-block: var(--espaco-6);
+      padding-block: var(--espaco-5);
       background: var(--cor-fundo-alt);
     }
     // Foto do caminhão bem apagada ao fundo, como no original (16%).
@@ -52,8 +56,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
     .numeros__lista {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: var(--espaco-3);
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--espaco-4) var(--espaco-3);
       list-style: none;
       text-align: center;
     }
@@ -65,7 +69,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     }
     .numeros__valor {
       font-family: var(--fonte-display);
-      font-size: clamp(2.25rem, 1.6rem + 3vw, 3.8rem);
+      font-size: clamp(2rem, 1.4rem + 3vw, 3.8rem);
       line-height: 1;
       color: var(--cor-texto);
     }
@@ -75,7 +79,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     .numeros__valor--icone {
       display: grid;
       place-items: center;
-      height: clamp(2.25rem, 1.6rem + 3vw, 3.8rem);
+      height: clamp(2rem, 1.4rem + 3vw, 3.8rem);
       color: var(--cor-destaque-texto);
     }
     .numeros__valor--icone svg {
@@ -97,6 +101,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     @media (min-width: 768px) {
       .numeros {
         padding-block: var(--espaco-7);
+      }
+      .numeros__lista {
+        grid-template-columns: repeat(4, 1fr);
       }
     }
   `,

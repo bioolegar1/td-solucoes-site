@@ -206,3 +206,74 @@ for (const largura of [1024, 1440]) {
     expect(await topo('contato-telefone')).toBe(await topo('contato-email'));
   });
 }
+
+// Foco das caixas de texto como no site antigo (`original/index.html:366`, `:474-476`), a pedido do
+// usuário: sem o contorno grosso afastado; borda de 1 px dourada, fundo mais claro e um halo suave.
+for (const tema of ['light', 'dark'] as const) {
+  test(`tema ${tema}: a caixa de texto em foco tem borda dourada fina, sem contorno grosso`, async ({
+    page,
+  }) => {
+    await abrirNoTema(page, '/', tema);
+    const campo = page.locator('#contato-nome');
+    const antes = await campo.evaluate((e) => getComputedStyle(e).backgroundColor);
+
+    await campo.focus();
+    // A borda muda com uma transição curta: espera chegar ao dourado.
+    const ouro = await page.evaluate(() => {
+      const sonda = document.createElement('div');
+      sonda.style.color = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-borda-destaque')
+        .trim();
+      document.body.append(sonda);
+      const rgb = getComputedStyle(sonda).color;
+      sonda.remove();
+      return rgb;
+    });
+    await expect.poll(() => campo.evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(ouro);
+    const estilo = await campo.evaluate((e) => {
+      const s = getComputedStyle(e);
+      const ouro = getComputedStyle(document.documentElement)
+        .getPropertyValue('--cor-borda-destaque')
+        .trim();
+      const sonda = document.createElement('div');
+      sonda.style.color = ouro;
+      document.body.append(sonda);
+      const rgb = getComputedStyle(sonda).color;
+      sonda.remove();
+      return {
+        contorno: s.outlineStyle,
+        borda: s.borderTopColor,
+        largura: s.borderTopWidth,
+        halo: s.boxShadow,
+        fundo: s.backgroundColor,
+        ouro: rgb,
+      };
+    });
+    expect(estilo.contorno).toBe('none');
+    expect(estilo.borda).toBe(estilo.ouro);
+    expect(estilo.largura).toBe('1px');
+    expect(estilo.halo).not.toBe('none');
+    expect(estilo.fundo).not.toBe(antes);
+  });
+}
+
+for (const largura of [390, 1280]) {
+  test(`a ${largura} px, o botão de enviar ocupa a largura do formulário e a política fica embaixo`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+    const form = (await page.locator('#contato form').boundingBox())!;
+    const botao = (await page
+      .locator('#contato')
+      .getByRole('button', { name: 'Enviar mensagem' })
+      .boundingBox())!;
+    const politica = (await page
+      .locator('#contato')
+      .getByRole('link', { name: 'Política de privacidade' })
+      .boundingBox())!;
+
+    expect(botao.width).toBeGreaterThanOrEqual(form.width - 2);
+    expect(politica.y).toBeGreaterThanOrEqual(botao.y + botao.height);
+  });
+}

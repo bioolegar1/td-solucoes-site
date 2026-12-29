@@ -91,7 +91,7 @@ test('sem faixa em movimento nem faixa de números', async ({ page }) => {
 
   const texto = await page.locator('body').innerText();
   // A faixa de números voltou corrigida (decisão do usuário): sem os números que contradiziam o site.
-  for (const removido of ['3 frentes', '24/7', '2 especialistas']) {
+  for (const removido of ['3 frentes', '2 especialistas']) {
     expect(texto, removido).not.toContain(removido);
   }
   expect(await page.locator('.marquee, [class*="marquee"]').count()).toBe(0);
@@ -303,7 +303,7 @@ test('no tablet e no PC, o selo da foto do topo tem o logo da TD ao lado do nome
 
 // Faixa de números do site antigo (`original/index.html:678-690`), corrigida pelo usuário:
 // 4 frentes (o site lista 4), 100% sob medida e especialistas dedicados, sem quantidade nem "24/7".
-test('a faixa de números fica logo acima de "Nossas soluções", com os 3 itens corrigidos', async ({
+test('a faixa de números fica logo acima de "Nossas soluções", com os 4 itens corrigidos', async ({
   page,
 }) => {
   await page.goto('/');
@@ -315,13 +315,16 @@ test('a faixa de números fica logo acima de "Nossas soluções", com os 3 itens
   );
   expect(antesDasSolucoes).toBe(true);
   const itens = page.locator('.numeros__item');
-  await expect(itens).toHaveCount(3);
+  await expect(itens).toHaveCount(4);
   await expect(itens.nth(0)).toContainText('4');
   await expect(itens.nth(0)).toContainText('Frentes de gestão');
-  await expect(itens.nth(1)).toContainText('100%');
-  await expect(itens.nth(1)).toContainText('Sob medida à frota');
-  await expect(itens.nth(2)).toContainText('Especialistas dedicados');
-  await expect(itens.nth(2)).not.toContainText(/\d/);
+  // "24/7" confirmado pelo usuário (29/12/2026).
+  await expect(itens.nth(1)).toContainText('24/7');
+  await expect(itens.nth(1)).toContainText('Acompanhamento da operação');
+  await expect(itens.nth(2)).toContainText('100%');
+  await expect(itens.nth(2)).toContainText('Sob medida à frota');
+  await expect(itens.nth(3)).toContainText('Especialistas dedicados');
+  await expect(itens.nth(3)).not.toContainText(/\d/);
 });
 
 for (const tema of ['light', 'dark'] as const) {
@@ -346,4 +349,42 @@ for (const tema of ['light', 'dark'] as const) {
       for (const m of medidas) expect(m.minimo, m.texto).toBeGreaterThanOrEqual(m.exigido);
     });
   }
+}
+
+test('a formação de cada profissional aparece em etiquetas, e não em texto corrido', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const etiquetas = page.locator('#equipe .pessoa__formacao li');
+  await expect(etiquetas).toHaveCount(6);
+
+  const estilo = await etiquetas.first().evaluate((e) => {
+    const s = getComputedStyle(e);
+    return {
+      borda: parseFloat(s.borderTopWidth),
+      raio: parseFloat(s.borderTopLeftRadius),
+      fundo: s.backgroundColor,
+    };
+  });
+  expect(estilo.borda).toBeGreaterThan(0);
+  expect(estilo.raio).toBeGreaterThanOrEqual(8);
+  expect(estilo.fundo).not.toBe('rgba(0, 0, 0, 0)');
+});
+
+for (const largura of [768, 1280]) {
+  test(`a ${largura} px, os botões no pé dos cards do Desafio têm a mesma altura e o mesmo topo`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: largura, height: 900 });
+    await page.goto('/');
+    const caixas = await page
+      .locator('#desafio .dor__link')
+      .evaluateAll((ls) =>
+        ls.map((l) => l.getBoundingClientRect()).map((r) => ({ y: r.top, h: r.height })),
+      );
+    expect(caixas).toHaveLength(4);
+    for (const c of caixas) expect(Math.abs(c.h - caixas[0].h)).toBeLessThanOrEqual(1);
+    if (largura >= 1024)
+      for (const c of caixas) expect(Math.abs(c.y - caixas[0].y)).toBeLessThanOrEqual(1);
+  });
 }

@@ -3,8 +3,54 @@
   gap: var(--espaco-3);
   list-style: none;
 
+  // Card inteiro clicável (pedido do usuário): o link do título se estende sobre o card. No hover ou
+  // no foco, o card vira um degradê do amarelo forte ao claro, com o texto em azul-marinho
+  // (10,6:1 e 13:1 nas duas pontas).
   app-card {
+    position: relative;
+    isolation: isolate;
     height: 100%;
+    transition:
+      transform var(--duracao-media) var(--curva-padrao),
+      box-shadow var(--duracao-media) var(--curva-padrao),
+      border-color var(--duracao-media) var(--curva-padrao);
+
+    // O degradê não anima direto: fica numa camada que aparece aos poucos.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, var(--cor-destaque), var(--cor-destaque-claro));
+      opacity: 0;
+      transition: opacity var(--duracao-media) var(--curva-padrao);
+    }
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--cor-destaque);
+
+      &::before {
+        opacity: 1;
+      }
+
+      .servicos__link,
+      .servicos__link::after,
+      .servicos__resumo {
+        color: var(--cor-sobre-destaque);
+      }
+    }
+
+    // O foco do teclado contorna o card todo, e não só o título.
+    &:has(.servicos__link:focus-visible) {
+      outline: 3px solid var(--cor-foco);
+      outline-offset: 3px;
+    }
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.6rem);
   }
 
   // O título é o link da página do serviço: o nome acessível é o próprio serviço, sem "saiba mais".
@@ -15,26 +61,47 @@
     gap: var(--espaco-3);
     min-height: var(--alvo-minimo);
     text-decoration: none;
+    transition: color var(--duracao-media) var(--curva-padrao);
+
+    // Área clicável do card inteiro.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
 
     &::after {
       content: '→' / '';
       color: var(--cor-destaque-texto);
+      transition: color var(--duracao-media) var(--curva-padrao);
     }
 
-    &:hover {
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    &:focus-visible {
+      outline: none;
     }
   }
 
   &__resumo {
     margin-top: var(--espaco-1);
+    font-size: var(--texto-medio);
     color: var(--cor-texto-suave);
+    transition: color var(--duracao-media) var(--curva-padrao);
   }
 }
 
 @media (min-width: 768px) {
   .servicos {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Zoom de 20% no hover só com mouse e a partir de 1024 px, onde sobra margem dos lados; com
+// movimento reduzido, fica só a troca de cor.
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .servicos app-card:hover {
+    z-index: 1;
+    transform: scale(1.2);
+    box-shadow: 0 24px 48px -16px rgb(6 18 39 / 0.45);
   }
 }

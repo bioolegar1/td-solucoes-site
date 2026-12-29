@@ -415,3 +415,91 @@ test('a tipografia segue o site antigo: títulos, botões e slogan', async ({ pa
   expect(slogan.estilo).toBe('italic');
   expect(slogan.peso).toBe('700');
 });
+
+// Cards de "Nossas soluções" (pedido do usuário): o card inteiro é clicável; ao passar o mouse, cresce
+// 20% e vira um degradê do amarelo forte ao amarelo claro, com o texto escuro para manter o contraste.
+test.describe('cards de "Nossas soluções"', () => {
+  const luminancia = (rgb: number[]) => {
+    const c = rgb.map((v) => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const contraste = (a: number[], b: number[]) => {
+    const [x, y] = [luminancia(a), luminancia(b)].sort((m, n) => n - m);
+    return (x + 0.05) / (y + 0.05);
+  };
+  const rgb = (s: string) => s.match(/\d+/g)!.slice(0, 3).map(Number);
+
+  test('clicar em qualquer parte do card abre a página do serviço', async ({ page }) => {
+    await page.goto('/');
+    // Clica com o mouse no meio do resumo (fora do título): o link do card cobre essa área.
+    const resumo = page.locator('#solucoes .servicos__resumo').first();
+    await resumo.scrollIntoViewIfNeeded();
+    const caixa = (await resumo.boundingBox())!;
+    await page.mouse.click(caixa.x + caixa.width / 2, caixa.y + caixa.height / 2);
+    await expect(page).toHaveURL(/\/servicos\/[a-z-]+$/);
+  });
+
+  for (const tema of ['light', 'dark'] as const) {
+    test(`tema ${tema}: no hover, o card cresce 20% e fica amarelo com texto em contraste`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await abrirNoTema(page, '/', tema);
+      const card = page.locator('#solucoes app-card').first();
+      await card.scrollIntoViewIfNeeded();
+      await card.hover();
+
+      await expect
+        .poll(() => card.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a))
+        .toBeCloseTo(1.2, 2);
+      const fundo = await card.evaluate((e) => {
+        const s = getComputedStyle(e, '::before');
+        return { imagem: s.backgroundImage, opacidade: s.opacity };
+      });
+      await expect
+        .poll(() => card.evaluate((e) => getComputedStyle(e, '::before').opacity))
+        .toBe('1');
+      const paradas = fundo.imagem.match(/rgb\([^)]+\)/g)!.map(rgb);
+      expect(paradas).toHaveLength(2);
+      expect(paradas[0]).toEqual([246, 181, 12]);
+      expect(paradas[1]).toEqual([255, 212, 94]);
+
+      await expect
+        .poll(() => card.locator('.servicos__link').evaluate((e) => getComputedStyle(e).color))
+        .toBe('rgb(6, 18, 39)');
+      for (const sel of ['.servicos__link', '.servicos__resumo']) {
+        const cor = rgb(await card.locator(sel).evaluate((e) => getComputedStyle(e).color));
+        for (const p of paradas) expect(contraste(cor, p), sel).toBeGreaterThanOrEqual(4.5);
+      }
+    });
+  }
+
+  test('com movimento reduzido, o card não cresce no hover', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const card = page.locator('#solucoes app-card').first();
+    await card.scrollIntoViewIfNeeded();
+    await card.hover();
+    await page.waitForTimeout(400);
+    expect(await card.evaluate((e) => getComputedStyle(e).transform)).toBe('none');
+  });
+
+  test('título e resumo dos cards ficaram maiores', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const titulo = await page
+      .locator('#solucoes h3')
+      .first()
+      .evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    const resumo = await page
+      .locator('#solucoes .servicos__resumo')
+      .first()
+      .evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(titulo).toBeGreaterThanOrEqual(24);
+    expect(resumo).toBeGreaterThanOrEqual(18);
+  });
+});

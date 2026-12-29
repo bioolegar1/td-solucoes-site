@@ -14,3 +14,10 @@ test('o HTML servido já vem pré-renderizado, sem depender de JavaScript', asyn
   // O componente raiz só tem este texto se o Angular o renderizou no build.
   expect(html).toContain('Hello, td-site');
 });
+
+test('o site e a função respondem juntos no mesmo servidor', async ({ request }) => {
+  const resposta = await request.post('/api/contato', { data: {} });
+
+  expect(resposta.status()).toBe(200);
+  expect(await resposta.json()).toEqual({ ok: true });
+});

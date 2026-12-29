@@ -1,15 +1,17 @@
 {
   "name": "td-site",
   "version": "0.0.0",
+  "type": "module",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "serve:local": "node scripts/servidor-local.mjs",
     "test": "ng test",
     "test:api": "vitest run --config vitest.api.config.ts",
     "e2e": "playwright test",
-    "format": "prettier --write src api e2e",
-    "format:check": "prettier --check src api e2e"
+    "format": "prettier --write src api e2e scripts playwright.config.ts vitest.api.config.ts",
+    "format:check": "prettier --check src api e2e scripts playwright.config.ts vitest.api.config.ts"
   },
   "private": true,
   "packageManager": "npm@12.2.0",
@@ -31,7 +33,6 @@
     "@angular/compiler-cli": "22.3.3",
     "@playwright/test": "1.66.0",
     "@types/node": "24.19.5",
-    "http-server": "14.1.1",
     "jsdom": "31.3.0",
     "prettier": "3.10.3",
     "typescript": "6.0.3",

@@ -5,7 +5,8 @@
 
 ## Tarefas
 
-- [ ] 1.0 [Integração] Esqueleto Angular estático + função stub + prévia na Vercel
+- [x] 1.0 [Integração] Esqueleto Angular estático + função stub + prévia na Vercel (prévia adiada pelo usuário; validado
+  no servidor local, ver `1_task_relatorio.md`)
 - [ ] 2.0 [Frontend] Design system: tokens dos dois temas, anti-flash, `ThemeService`, card e cabeçalho de seção — depende de 1.0; paralela com 6.0
 - [ ] 3.0 [Frontend] Shell (cabeçalho, rodapé, botão fixo de WhatsApp), conteúdo tipado, `SeoService` e rotas com prerender — depende de 2.0; paralela com 5.0 e 6.0
 - [ ] 4.0 [Frontend] Página inicial: topo, problema e solução, resumo de serviços, prova — depende de 3.0; paralela com 5.0, 6.0 e 8.0

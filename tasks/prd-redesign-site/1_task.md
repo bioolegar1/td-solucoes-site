@@ -18,32 +18,37 @@ estático junto com uma pasta `api/` no mesmo projeto.
 **Tecnologias:** Angular 22 (CLI 22.3.x), Node 24, Vercel Functions, Vitest, Playwright
 
 <requirements>
-- Projeto criado com `npx @angular/cli@22.3.2 new td-site --ssr --style=scss --skip-git`, dentro de `site/`.
+- Projeto criado com `npx @angular/cli@22.3.1 new td-site --ssr --style=scss --skip-git`, dentro de `site/` (a 22.3.2
+  tinha menos de 14 dias de publicada em 29/12/2026; ver relatório).
 - `angular.json` com `outputMode: "static"` e sem `ssr.entry`; `src/server.ts` removido. É o formato conferido no build
   de teste descrito na techspec.
 - `app.routes.server.ts` com `RenderMode.Prerender` para `**`.
 - `site/api/contato.ts` exporta `POST(request: Request)`, que devolve `Response.json({ ok: true })`.
 - `site/vercel.json` com `buildCommand: "npx ng build"`, `outputDirectory: "dist/td-site/browser"` e `cleanUrls: true`.
 - `package.json` com `"engines": { "node": "24.x" }`.
-- Prettier e Playwright configurados. O Playwright usa um `webServer` que serve `dist/td-site/browser` (por exemplo
-  `npx http-server dist/td-site/browser -p 4300 -s`).
+- Prettier e Playwright configurados. O Playwright usa um `webServer` que gera o build e serve `dist/td-site/browser`
+  com `site/scripts/servidor-local.mjs`, que também executa as funções de `api/`.
 - Toda dependência instalada numa versão exata com mais de duas semanas de publicada.
 - **Nunca** publicar no domínio real nesta tarefa, só a URL de prévia `*.vercel.app`.
 </requirements>
 
 ## Subtarefas
 
-- [ ] 1.1 Criar o projeto em `site/` e trocar para `outputMode: "static"`. Rodar `npx ng build` e conferir que existem
+> **Mudança do usuário (29/12/2026):** "sem vercel agora roda só local". A prévia na Vercel (1.4 e 1.5) fica
+> **pendente** até nova ordem. No lugar dela, `site/scripts/servidor-local.mjs` serve o build estático e executa as
+> funções de `api/`, e o E2E prova o site e a função juntos nesse servidor.
+
+- [x] 1.1 Criar o projeto em `site/` e trocar para `outputMode: "static"`. Rodar `npx ng build` e conferir que existem
   `dist/td-site/browser/index.html` e `prerendered-routes.json`.
-- [ ] 1.2 Criar a rota de teste `servicos/teste` e conferir que o build gera `browser/servicos/teste/index.html`.
+- [x] 1.2 Criar a rota de teste `servicos/teste` e conferir que o build gera `browser/servicos/teste/index.html`.
   Remover a rota depois.
-- [ ] 1.3 Criar `site/api/contato.ts` (stub) e `site/vitest.api.config.ts`, que roda só `api/**/*.spec.ts` em ambiente
+- [x] 1.3 Criar `site/api/contato.ts` (stub) e `site/vitest.api.config.ts`, que roda só `api/**/*.spec.ts` em ambiente
   Node.
-- [ ] 1.4 Criar `vercel.json`, ligar o projeto na Vercel (conta do usuário, plano Hobby para a prévia) e publicar com
-  `npx vercel deploy` (prévia).
-- [ ] 1.5 Na URL de prévia, conferir com `curl` que `GET /` devolve 200 com HTML e que `POST /api/contato` devolve
-  200 com `{"ok":true}`.
-- [ ] 1.6 Escrever os testes desta tarefa e registrar a evidência (saídas dos comandos e URL da prévia) em
+- [ ] 1.4 (**pendente, Vercel adiada**) Criar `vercel.json` (feito), ligar o projeto na Vercel (conta do usuário, plano
+  Hobby para a prévia) e publicar com `npx vercel deploy` (prévia).
+- [ ] 1.5 (**pendente, Vercel adiada**) Na URL de prévia, conferir com `curl` que `GET /` devolve 200 com HTML e que
+  `POST /api/contato` devolve 200 com `{"ok":true}`. Feito no servidor local (ver relatório).
+- [x] 1.6 Escrever os testes desta tarefa e registrar a evidência (saídas dos comandos e URL da prévia) em
   `1_task_relatorio.md`.
 
 ## Detalhes de Implementação
@@ -53,12 +58,12 @@ estático e a função juntos, **pare** e registre o erro exato no relatório. N
 
 ### Backend (se aplicável)
 
-- [ ] Criar a função stub `site/api/contato.ts` (não há Entity, Repository, Migration nem Java)
+- [x] Criar a função stub `site/api/contato.ts` (não há Entity, Repository, Migration nem Java)
 
 ### Frontend (se aplicável)
 
-- [ ] Projeto Angular estático, `app.routes.ts` e `app.routes.server.ts`
-- [ ] Estilização: nenhuma nesta tarefa
+- [x] Projeto Angular estático, `app.routes.ts` e `app.routes.server.ts`
+- [x] Estilização: nenhuma nesta tarefa
 
 ## Critérios de Sucesso
 
@@ -73,15 +78,15 @@ estático e a função juntos, **pare** e registre o erro exato no relatório. N
 
 ### Backend
 
-- [ ] `api/contato.spec.ts`: `POST` devolve status 200 e corpo `{ ok: true }`
+- [x] `api/contato.spec.ts`: `POST` devolve status 200 e corpo `{ ok: true }`
 
 ### Frontend
 
-- [ ] O teste padrão do componente raiz continua verde
+- [x] O teste padrão do componente raiz continua verde
 
 ### Integração
 
-- [ ] `e2e/esqueleto.spec.ts`: a página `/` abre no build estático servido e tem `<title>`; o HTML servido (requisição
+- [x] `e2e/esqueleto.spec.ts`: a página `/` abre no build estático servido e tem `<title>`; o HTML servido (requisição
   sem JavaScript) já contém o conteúdo do componente raiz, o que prova o prerender
 
 <critical>SEMPRE CRIE E EXECUTE OS TESTES DA TAREFA ANTES DE CONSIDERÁ-LA FINALIZADA</critical>
@@ -105,6 +110,6 @@ cd site && npx vitest run --config vitest.api.config.ts
 ```bash
 cd site && npx ng test --no-watch
 cd site && npx ng build
-cd site && npx prettier --check src api e2e
+cd site && npm run format:check
 cd site && npx playwright test
 ```
